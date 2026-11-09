@@ -176,3 +176,21 @@ run. See `project.md` for actual verification and limitations. Subsequent resume
 repairs changed the source digest, so preserve the historical attempt and use a
 new directory for a future reviewed replicate. The original PDF plus an honest
 software-results/live-status addendum is in `output/pdf/562-with-preliminary-status.pdf`.
+
+## Jetstream Gemma/GPT-OSS experiment
+
+The opt-in Jetstream configuration uses `gemma-4-31b-it` for actual image
+extraction and `gpt-oss-120b` for all three aggregation methods, sharing cached
+worker reports. Both0/1 image capability probes passed through the deployed API.
+Run from an authorized lab VM; direct access from an external Mac returns401.
+See [Jetstream design and commands](docs/jetstream-pilot.md). A new experiment
+uses a fresh output directory and first runs two instances before extending to ten.
+The offline commands and historical Gemini attempt remain available.
+
+The November8 Jetstream pilot completed ten instances:110/110 correct extraction
+calls and178/180 valid aggregation outputs, with two citation failures retained.
+Instruction-only already prevented replay inflation in these fixtures; this does
+not establish an additional lineage benefit.34 tests pass and local replay is
+byte-for-byte identical. Results are in `artifacts/jetstream-pilot/`; the updated
+PDF is `output/pdf/562-with-jetstream-preliminary-results.pdf`. Reproduce its
+addendum with `.venv/bin/python scripts/build_jetstream_report.py`.

@@ -1,0 +1,14 @@
+[
+  {
+    "case_id": "probe-0",
+    "expected": 0,
+    "image_sha256": "2eca4325852212b69485938483a591af7c81eabe1d0729720dc06a165666de34",
+    "source_filename": "b000-a0-png.png"
+  },
+  {
+    "case_id": "probe-1",
+    "expected": 1,
+    "image_sha256": "7769fc2dabde412d82f06d2b861956928bbe9ed0dc4edbb1cfbc3bbfe3671cb5",
+    "source_filename": "b004-a0-png.png"
+  }
+]

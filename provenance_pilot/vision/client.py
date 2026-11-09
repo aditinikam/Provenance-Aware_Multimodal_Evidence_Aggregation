@@ -1,4 +1,4 @@
-"""Gemini free-tier-only transport. No retries, paid fallback, or automatic quota reset.
+"""No-personal-charge Gemini/Jetstream transport. No retries, paid fallback, or automatic quota reset.
 
 Zero cost relies on the user-confirmed billing-disabled project. The API does not
 provide a per-request dollar ceiling. Requests and raw outcomes are persisted.
@@ -27,6 +27,11 @@ def validate_config(config):
                 'max_input_tokens','input_usd_per_million','output_usd_per_million','budget_usd',
                 'timeout_seconds','image_detail','bootstrap_seed','bootstrap_replicates',
                 'billing_disabled_confirmed','minimum_request_interval_seconds'}
+    provider=config.get('provider','gemini')
+    if provider=='jetstream':
+        required |= {'provider','aggregation_endpoint','allocation_confirmed'}
+    elif provider!='gemini':
+        raise ConfigurationError('unsupported provider; no fallback')
     if set(config)!=required:
         raise ConfigurationError('configuration keys must match the supplied real-vision example')
     if not all(isinstance(config[k],str) and config[k] and not config[k].startswith('SET_') for k in
@@ -39,12 +44,21 @@ def validate_config(config):
     for key in ('max_completion_tokens','max_input_tokens','bootstrap_replicates'):
         if type(config[key]) is not int or config[key]<1:
             raise ConfigurationError(key+' must be a positive integer')
-    if config['endpoint'] != 'https://generativelanguage.googleapis.com/v1beta/openai/chat/completions':
-        raise ConfigurationError('only the verified Gemini endpoint is allowed')
-    if any(config[k] != 'gemini-3.8-flash' for k in ('worker_model','aggregator_model')):
-        raise ConfigurationError('only the verified Gemini Flash model is allowed; no fallback')
-    if config['billing_disabled_confirmed'] is not True:
-        raise ConfigurationError('a billing-disabled free-tier project must be confirmed')
+    if provider=='jetstream':
+        expected={'endpoint':'https://llm.jetstream-cloud.org/gemma-4-31b-it/v1/chat/completions',
+                  'aggregation_endpoint':'https://llm.jetstream-cloud.org/gpt-oss-120b/v1/chat/completions',
+                  'worker_model':'gemma-4-31b-it','aggregator_model':'gpt-oss-120b'}
+        if any(config[k]!=v for k,v in expected.items()):
+            raise ConfigurationError('use the verified Jetstream endpoints and model pair')
+        if config['allocation_confirmed'] is not True:
+            raise ConfigurationError('confirm authorized no-personal-charge lab access')
+    else:
+        if config['endpoint'] != 'https://generativelanguage.googleapis.com/v1beta/openai/chat/completions':
+            raise ConfigurationError('only the verified Gemini endpoint is allowed')
+        if any(config[k] != 'gemini-3.8-flash' for k in ('worker_model','aggregator_model')):
+            raise ConfigurationError('only the verified Gemini Flash model is allowed; no fallback')
+        if config['billing_disabled_confirmed'] is not True:
+            raise ConfigurationError('a billing-disabled free-tier project must be confirmed')
     if any(type(config[k]) not in (int,float) or config[k]!=0 for k in ('input_usd_per_million','output_usd_per_million','budget_usd')):
         raise ConfigurationError('this experiment requires an exact zero-dollar cap and free-tier rates')
     for key in ('timeout_seconds','minimum_request_interval_seconds'):
@@ -61,6 +75,8 @@ class HTTPTransport:
     def __init__(self,config):
         self.config=config
         self.key=os.environ.get(config['api_key_env'])
+        if config.get('provider')=='jetstream':
+            return  # Direct service is authenticated by authorized network; never use Gemini credentials.
         key_file=Path.home()/'.config/provenance-pilot/gemini-api-key'
         if not self.key and key_file.is_file():
             self.key=key_file.read_text().strip()
@@ -68,8 +84,12 @@ class HTTPTransport:
             raise ConfigurationError('credential environment variable is not configured')
 
     def __call__(self,body):
-        request=urllib.request.Request(self.config['endpoint'], data=json.dumps(body).encode(),
-            headers={'Authorization':'Bearer '+self.key,'Content-Type':'application/json'},method='POST')
+        endpoint=self.config['endpoint']
+        if self.config.get('provider')=='jetstream' and body['model']==self.config['aggregator_model']:
+            endpoint=self.config['aggregation_endpoint']
+        headers={'Content-Type':'application/json'}
+        if self.key:headers['Authorization']='Bearer '+self.key
+        request=urllib.request.Request(endpoint, data=json.dumps(body).encode(),headers=headers,method='POST')
         # Do not follow redirects carrying credentials to an unexpected endpoint.
         class NoRedirect(urllib.request.HTTPRedirectHandler):
             def redirect_request(self,*args,**kwargs):
@@ -100,6 +120,9 @@ class Session:
         body={'model':self.config['worker_model' if role=='worker' else 'aggregator_model'],
               'messages':messages,'reasoning_effort':'low','max_completion_tokens':self.config['max_completion_tokens'],
               'response_format':{'type':'json_schema','json_schema':{'name':role+'_output','strict':True,'schema':schema}}}
+        if self.config.get('provider')=='jetstream':
+            body['max_tokens']=body.pop('max_completion_tokens')
+            if role=='worker':body.pop('reasoning_effort')
         key=object_hash({'logical_id':logical_id,'role':role,'body':body,'config_id':self.identity})
         cached=self.ledger['calls'].get(key)
         if cached:

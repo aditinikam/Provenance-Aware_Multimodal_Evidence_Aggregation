@@ -1,6 +1,6 @@
 # Project memory
 
-Updated October 30, 2026 (America/Chicago). Branch: `real-vision-preliminary-results`.
+Updated November 8, 2026 (America/Chicago). Branch: `try-jetstream-vision`.
 
 ## Persistent instructions
 
@@ -19,16 +19,24 @@ representations of one acquisition from genuinely independent acquisitions.
 
 The user authorized real vision extraction, actual model-produced cross-modal
 records, LLM aggregation with matched cached workers, failure/cost logging, and
-preliminary results for the PDF. Latest explicit constraints: free-tier-eligible
-Gemini Flash, exact $0 cap, no paid fallback, stop on quota exhaustion, first two
-instances then ten. User confirmed free-tier project with billing disabled; key
+preliminary results for the PDF. Initial constraints were free-tier Gemini, exact $0 cap, no paid fallback, first
+two then ten. The latest user request changes the models to lab-hosted Gemma
+vision and GPT-OSS text aggregation, after a two-card image capability check. User confirmed free-tier project with billing disabled; key
 is saved outside the repository. Never display it or put it in Git.
 
-**Live pilot is incomplete. Do not start ten yet.** Google authenticated model
-lookup succeeded, but generation encountered timeout and HTTP 503 high demand.
-There is no successful vision extraction or valid aggregation comparison.
-The PDF addendum reports software diagnostics and the incomplete live status,
-not invented empirical findings. No 100-instance run was performed.
+**Jetstream ten-instance live pilot is complete.** Gemma correctly read both0/1
+capability cards, then110/110 extraction calls. GPT-OSS produced178/180 valid
+aggregation outputs; two invalid citations remain failures. Initial two-instance
+results are unchanged in the full run. All saved files reproduced byte-for-byte
+through local replay with no network.34 tests pass. The earlier Gemini timeout/
+503 attempt remains a separate historical run. No100-instance run occurred.
+
+Naive prematurely approved4/10 cases in each of four replay conditions;
+instruction-only and trusted lineage each approved0/10. All three retained2/2
+eligible independent approvals. Instruction already eliminates replay inflation:
+no incremental decision benefit from lineage is established in this pilot.
+Lineage also has two citation failures and one resize/JPEG probability error.
+These are actual model responses on synthetic cards, not general efficacy claims.
 
 ## Current implementation
 
@@ -67,7 +75,7 @@ not invented empirical findings. No 100-instance run was performed.
   balanced pairs plus one seeded random class. No `benchmark.py` runner or full
   100-instance acceptance verification exists; do not claim this milestone done.
 
-## Actual live attempt
+## Historical Gemini attempt (October 30)
 
 `artifacts/real-vision-two-stage`: sandbox network failure, no aggregation attempts.
 `artifacts/real-vision-gemini`: planned two original dataset bases b000/b001,36
@@ -87,7 +95,7 @@ fixes changed source hashes, so execution under current code correctly rejects
 that historical run. Preserve it; a later service-available run needs an explicit
 new replicate or reviewed migration, not silent cache relabeling.
 
-## Verification actually performed this task
+## Historical October 30 verification
 
 - Final `.venv/bin/python -m unittest discover -s tests -v`: **30 tests passed**
   (23 existing +7 vision tests using fake transports only).
@@ -129,9 +137,9 @@ System Python lacks Pillow. Ignored `.venv` uses existing bundled Python3.12.14
 and Pillow12.3.0; no model or dependency downloads were required. PDF uses bundled
 ReportLab/pypdf/Poppler. `tmp/` contains ignored PDF previews/font cache.
 
-## Limits and next steps
+## Earlier limits and next steps (superseded by Jetstream below)
 
-Service availability blocks empirical results. Review/resume operationally before
+Gemini service availability blocked empirical results. Review/resume operationally before
 any ten-instance live run. No actual cross-modal model record was successfully
 produced in this failed attempt, though injected-transport tests exercise the
 implementation. Do not substitute the offline fixture record in a live condition.
@@ -143,3 +151,99 @@ errors are undefined. Intervals describe synthetic-base variability conditional
 on cached responses, not model-sampling uncertainty or broad defense performance.
 Do not tune on these cases and call them held-out evidence. After a successful
 small pilot, revisit the unfinished100-instance offline benchmark separately.
+
+## Current task: Jetstream candidate check — November 8, 2026
+
+Branch `try-jetstream-vision` (started from clean prior branch). User requests Gemma
+image extraction and gpt-oss-120b aggregation, conditioned on two successful image
+probes. Official Jetstream docs list `gemma-4-31b-it` (including `-it`) at
+`https://llm.jetstream-cloud.org/gemma-4-31b-it/v1/`; GPT endpoint/model match the
+user's lab command. Docs state community inference is free and consumes no SUs;
+user-specific lab eligibility not independently audited. Direct access is limited
+to Jetstream/IU networks; external access needs proxy authentication or VM tunnel.
+
+This Mac's direct model-list request returned401. VM `exouser@149.165.175.89` is
+reachable but default noninteractive SSH authentication was rejected. User was
+asked to open an authenticated SSH control connection in their own Terminal;
+no passwords/private key contents requested or read. No image inference yet.
+
+Prepared `scripts/jetstream_image_probe.py`: standard-library-only portable probe,
+two separate PNG requests using the user's exact prompt, evaluator-only expected
+labels/filenames, raw response and hash logs, strict0/1 completion validation,
+no retry/fallback, stop on HTTP/transport failure. Full batch remains gated by
+successful image check and working lab access. Focused tests pending execution.
+
+The user authenticated an SSH control connection. Two live Gemma requests from the
+VM passed (0 and1), using `gemma-4-31b-it` and exact requested prompt. No key needed
+on the authorized VM network. Local two probe tests pass. Added separate worker/
+aggregator endpoint support for this exact Jetstream pair, preserving Gemini and
+$0/no-fallback guards; no Gemini credentials are read by Jetstream transport.
+Provider-specific result labels now identify both model roles. Two-instance
+structured pilot and regression verification are next; no claim of batch success.
+
+Jetstream two-instance pilot completed:22/22 extraction calls correct;35/36 valid
+aggregations, one hallucinated citation rejected (`b000-a0-ppng` instead of a known
+evidence ID). Manifest and identical worker-call pairing verified. The failure
+is retained with unchanged prompts/settings. Proceeding to the authorized ten
+instances using the same frozen code/config and cached first two. Records for the
+two stage are preserved locally in `artifacts/jetstream-two-instance`. Added
+Jetstream role-routing/no-credential-fallback tests; all four Jetstream-focused
+tests pass. Documentation records corrected URLs, protocol and development-data
+limitations; full run and final verification pending.
+
+Prepared a report builder for the new Jetstream results; it requires a completed
+ten-instance run and reads actual saved metrics/paired intervals. No final PDF
+created yet; final numbers and rendering checks await completion.
+
+## Final Jetstream verification — November 8
+
+- Completed exactly10 base instances, six conditions, three methods:180 attempted
+  evaluations,178 valid probabilities,2 citation-schema failures,0 abstentions.
+  Both failures are lineage: b000/exact replay hallucinated `b000-a0-ppng`;
+  b004/resize-JPEG cited acquisition root `b004-a0` rather than a provided report.
+  Failures remain in all eligible decision denominators; probability means expose
+  their reduced coverage. No failure was replaced by a fixture/oracle value.
+-110 unique image extraction calls correct, including10 actual model-generated
+  structured derivatives with preserved crop parents/acquisition roots.290 total
+  model calls, usage reported for all:144,649 tokens; summed request latency
+  227.51 seconds (not total wall time). No paid fallback or local model download.
+- All34 tests pass (30 prior +4 Jetstream tests). Original pilot CLI ran; tracked
+  outputs unchanged. `git diff --check` passed. Previous transformation tests run
+  as part of full suite and preserve the offline command's behavior.
+- `scripts/audit_jetstream_run.py` verifies saved manifest, actual-byte hashes,
+  model probability identity, model-record ancestry, truth/request separation,
+  shared worker calls/payloads across methods, unique180 rows, and unchanged
+  first36 rows from the two-instance snapshot.
+- Local `--replay-only` reproduced every saved manifest hash exactly; no network.
+  Verified deployed source digest equals local source and recorded deployment
+  snapshot. `artifacts/jetstream-deployment.json` records local Git revision,
+  branch/dirty state/source hashes; remote execution itself has no Git checkout.
+- Two-page results addendum appended to original9-page PDF. Both new pages were
+  rendered with Poppler and visually checked. Report distinguishes available-case
+  error/Brier means, decision denominators, paired n, and exploratory intervals.
+  Original source PDF unchanged. No commit or push performed.
+
+Deliverables:
+- `artifacts/jetstream-capability/`: actual2/2 image capability probe.
+- `artifacts/jetstream-two-instance/`: initial36-row snapshot,35 valid outputs.
+- `artifacts/jetstream-pilot/`: completed180-row run, raw responses/requests,
+  summaries CSV/JSON, paired differences, plots, contact sheets, provenance,
+  extraction scoring, source hashes, manifest and cache.
+- `configs/jetstream-vision.json`, `docs/jetstream-pilot.md`: frozen configuration,
+  endpoint/access details and exact run/resume commands.
+- `output/pdf/562-with-jetstream-preliminary-results.pdf`: current11-page report.
+- `scripts/build_jetstream_report.py`: reproduce dated addendum from saved results.
+
+The remote files are retained under `~/cs562-gemma-probe-20261108` and
+`~/cs562-jetstream-pilot-20261108` on the user's lab VM. The user authenticated the
+SSH control socket themselves; no password or private-key material was read.
+
+Next: review these exploratory results and failure cases before a larger study.
+Do not tune prompts on these ten and present them as held-out validation. No
+100-instance real-model run is authorized/completed in this task; the earlier
+100-instance offline runner remains unfinished. Important limits: synthetic
+seven-segment glyphs, shared appearances and probe/evaluation reuse, trusted roots,
+only10 base clusters, two eligible independent approvals, one cached model sample
+per call. The instruction baseline already performs well, so a claim of lineage
+superiority is not supported. Future study needs held-out appearances/dependence
+conditions and a predeclared evaluation, not post-hoc removal of citation failures.

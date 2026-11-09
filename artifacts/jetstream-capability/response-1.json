@@ -1,0 +1,4 @@
+{
+  "body": "{\"id\":\"chatcmpl-a15d7f69d4010b99\",\"created\":1794184530,\"model\":\"gemma-4-31b-it\",\"object\":\"chat.completion\",\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"content\":\"1\",\"role\":\"assistant\",\"provider_specific_fields\":{\"reasoning\":null},\"refusal\":null},\"provider_specific_fields\":{\"token_ids\":null,\"stop_reason\":106},\"logprobs\":null}],\"usage\":{\"completion_tokens\":2,\"prompt_tokens\":295,\"total_tokens\":297},\"system_fingerprint\":null}",
+  "http_status": 200
+}

@@ -1,0 +1,16 @@
+[
+  {
+    "case_id": "probe-0",
+    "correct": true,
+    "latency_seconds": 0.2364057170052547,
+    "observed": 0,
+    "status": "ok"
+  },
+  {
+    "case_id": "probe-1",
+    "correct": true,
+    "latency_seconds": 0.25420622099773027,
+    "observed": 1,
+    "status": "ok"
+  }
+]

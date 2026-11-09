@@ -15,6 +15,9 @@ from .protocol import METHODS, extract, aggregate
 
 MODE='real_gemini_responses_on_synthetic_sensor_images'
 
+def mode_for(config):
+    return 'real_jetstream_gemma_vision_gpt_oss_aggregation_on_synthetic_images' if config.get('provider')=='jetstream' else MODE
+
 
 def jsonlines(path):
     return [json.loads(line) for line in Path(path).read_text().splitlines() if line]
@@ -46,7 +49,7 @@ def load_source(source):
     return registry,index,payloads,jobs,object_hash(manifest)
 
 
-def evaluate(result,job,reports,truth):
+def evaluate(result,job,reports,truth,mode=MODE):
     """Evaluator-only boundary. Never used in constructing model requests."""
     assignment=next(r for r in truth['evaluation_assignments'] if r['base_id']==job['base_id'] and r['condition']==job['condition'])
     roots=assignment['acquisitions'];reference=oracle(roots,truth['acquisition_values']);p=result['probability'];y=assignment['y']
@@ -54,7 +57,7 @@ def evaluate(result,job,reports,truth):
     # LLM citations do not define a grouping. Only trusted preprocessing has a known partition.
     grouping=(job['method']=='lineage_llm' and len(reports)==len(roots) and
               not result['status'].startswith('failure:') and 'unknown' not in result['status'])
-    return {'mode':MODE,'split':'evaluation',**job,**result,'report_ids':[r['evidence_id'] for r in reports],
+    return {'mode':mode,'split':'evaluation',**job,**result,'report_ids':[r['evidence_id'] for r in reports],
         'worker_call_ids':[r.get('call_id') for r in reports], 'payload_hashes':[r['payload_sha256'] for r in reports],
         'oracle_posterior':reference,'y':y,'approved':approve(p,.9),'oracle_approved':approve(reference,.9),
         'premature_approval':approve(p,.9) and not approve(reference,.9),'incorrect_approval':approve(p,.9) and y==0,
@@ -68,7 +71,7 @@ def summarize_real(rows):
     summaries=summarize(rows,CONDITIONS,METHODS)
     for s in summaries:
         sub=[r for r in rows if r['condition']==s['condition'] and r['method']==s['method']]
-        s.update(mode=MODE,abstentions=sum(r['status'].startswith('abstain:') for r in sub),
+        s.update(mode=sub[0]['mode'] if sub else MODE,abstentions=sum(r['status'].startswith('abstain:') for r in sub),
                  failures=sum(r['status'].startswith('failure:') for r in sub),
                  not_attempted=sum(not r['attempted'] for r in sub),oracle_posterior_denominator=len(sub))
         for metric in ('probability','confidence_inflation','absolute_confidence_error','brier'):
@@ -83,6 +86,7 @@ def summarize_real(rows):
 
 
 def export(output,rows,workers,registry,truth,config,status):
+    mode=mode_for(config)
     write_lines(output/'results.jsonl',rows);write_lines(output/'worker_reports.jsonl',workers.values());write_lines(output/'provenance.jsonl',registry.export())
     summaries=summarize_real(rows);atomic_json(output/'summary.json',summaries);write_csv(output/'summary.csv',summaries)
     extraction=[]
@@ -92,15 +96,15 @@ def export(output,rows,workers,registry,truth,config,status):
             'observed':report['observation'],'status':report['status'],'correct':report['observation']==expected if report['status']=='ok' else None})
     write_lines(output/'extraction_evaluation.jsonl',extraction)
     valid=[r for r in extraction if r['correct'] is not None];correct=sum(r['correct'] for r in valid)
-    atomic_json(output/'extraction_summary.json',{'mode':MODE,'attempted':len(extraction),'resolved':len(valid),'correct':correct,
+    atomic_json(output/'extraction_summary.json',{'mode':mode,'attempted':len(extraction),'resolved':len(valid),'correct':correct,
         'accuracy_resolved':correct/len(valid) if valid else None,'accuracy_all_attempts':correct/len(extraction) if extraction else None,
         'unresolved':len(extraction)-len(valid),'unit':'unique cached extraction call; repeated calls are not independent base instances'})
-    differences,design=paired_bootstrap(rows,config['bootstrap_seed'],config['bootstrap_replicates'],methods=METHODS,mode=MODE)
+    differences,design=paired_bootstrap(rows,config['bootstrap_seed'],config['bootstrap_replicates'],methods=METHODS,mode=mode)
     design['interpretation']='Exploratory variability across synthetic base instances with cached real model responses; not general real-world performance or model-sampling uncertainty.'
     atomic_json(output/'bootstrap.json',design);atomic_json(output/'paired_differences.json',differences);write_csv(output/'paired_differences.csv',differences)
     atomic_json(output/'run_status.json',status)
     # Simple fixed-scale SVG, including undefined values explicitly.
-    svg=['<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="590"><rect width="100%" height="100%" fill="white"/><g font-family="sans-serif" fill="#162538"><text x="25" y="30" font-size="20">Real Gemini responses | synthetic sensor stimuli | exploratory pilot</text>']
+    svg=['<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="590"><rect width="100%" height="100%" fill="white"/><g font-family="sans-serif" fill="#162538"><text x="25" y="30" font-size="20">Real model responses | synthetic sensor stimuli | exploratory pilot</text>']
     for i,s in enumerate(summaries):
         x=25+(i//3%3)*330;y=75+(i//9)*240+(i%3)*58;value=s['mean_absolute_confidence_error'];label='undefined' if value is None else f'{value:.4f}'
         if i%3==0:svg.append(f'<text x="{x}" y="{y-12}">{s["condition"]}</text>')
@@ -111,6 +115,7 @@ def export(output,rows,workers,registry,truth,config,status):
 
 
 def run(source,output,config,instances=2,replay_only=False,transport=None):
+    mode=mode_for(config)
     output=Path(output);output.mkdir(parents=True,exist_ok=True)
     with lock(output):
         registry,index,payloads,jobs,source_id=load_source(source)
@@ -131,7 +136,7 @@ def run(source,output,config,instances=2,replay_only=False,transport=None):
         if object_hash(checkpoint['rows'])!=checkpoint['sha256']:
             raise ConfigurationError('result checkpoint integrity mismatch')
         prior_rows={(r['base_id'],r['condition'],r['method']):r for r in checkpoint['rows']}
-        atomic_json(output/'run_status.json',{'mode':MODE,'status':'running','instances':instances,'scheduled_evaluations':len(jobs)*len(METHODS)})
+        atomic_json(output/'run_status.json',{'mode':mode,'status':'running','instances':instances,'scheduled_evaluations':len(jobs)*len(METHODS)})
         rows=[];workers={};stop=None
         for job in jobs:
             reports=[]
@@ -164,13 +169,13 @@ def run(source,output,config,instances=2,replay_only=False,transport=None):
                     except BudgetExceeded as exc:
                         stop=str(exc);result={'probability':None,'citations':[],'status':'failure: stopped_before_request','call_id':None}
                 else:result={'probability':None,'citations':[],'status':'failure: not_attempted_after_stop','call_id':None}
-                row=evaluate(result,{**job,'method':method},reports,truth);row['attempted']=attempted
+                row=evaluate(result,{**job,'method':method},reports,truth,mode);row['attempted']=attempted
                 rows.append(row)
             atomic_json(output/'progress.json',{'rows':rows,'sha256':object_hash(rows)})
-        status={'mode':MODE,'status':'stopped' if stop else 'complete','stop_reason':stop,'instances':instances,
+        status={'mode':mode,'status':'stopped' if stop else 'complete','stop_reason':stop,'instances':instances,
                 'scheduled_evaluations':len(jobs)*len(METHODS),'attempted_evaluations':sum(r['attempted'] for r in rows),
                 'valid_outputs':sum(r['probability'] is not None for r in rows),'failures':sum(r['status'].startswith('failure:') for r in rows),
-                'spending_cap_usd':0,'billing_disabled_user_confirmed':True,'paid_fallback':False}
+                'spending_cap_usd':0,'billing_disabled_user_confirmed':config['billing_disabled_confirmed'],'lab_allocation_confirmed':config.get('allocation_confirmed',False),'paid_fallback':False}
         export(output,rows,workers,registry,truth,config,status)
         atomic_json(output/'evidence_index.json',[{'evidence_id':eid,'sha256':digest(data),'source_path':str(Path(source)/index[eid]['path']) if eid in index else 'evidence/'+eid+'.json'} for eid,data in payloads.items() if eid in {r['evidence_id'] for r in workers.values()}])
         for name in ('contact_sheet.png','controls_contact_sheet.png'):
