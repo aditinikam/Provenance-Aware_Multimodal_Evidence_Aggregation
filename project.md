@@ -330,3 +330,36 @@ The remote VM used `~/cs562-hundred-20261130`; local results are
 Integration: no `develop` branch exists locally or on origin as checked. The
 current `prepare-hundred-instance-benchmark` branch is ready to serve as merge
 source once the target branch is confirmed. No push or merge in this turn.
+
+## Measured-results report — November 30, 2026
+
+Added `docs/hundred-instance-results.md` and updated README with all 18
+method-condition comparisons, instruction-minus-lineage paired intervals,
+confidence/latency observations, and the five citation failure cases. The
+two-page measured addendum at `output/pdf/562-hundred-instance-results.pdf`
+preserves the submitted five-page report. The addendum builder reads frozen
+`summary.json`, `paired_differences.json`, and `results.jsonl`; no new model
+calls were made. Its two pages were rendered and visually inspected.
+
+Actual verification: `scripts/audit_hundred_run.py` passed (1,800 rows,
+1,795 valid, five retained failures, 1,100/1,100 correct extraction calls,
+100 model derivatives, 66 instruction-lineage paired contrasts, and two old
+pilot failures retained). `unittest discover -s tests -v` passed all 37 tests.
+`git diff --check` passed. PDF text comparison confirmed the original five
+pages are unchanged and two addendum pages are present. The local `.venv`
+does not include pytest, so `python -m pytest` was not used as a passing check.
+All 18 documented method-condition rows and ten individually listed paired
+contrasts were checked against saved summary and paired-difference JSON.
+
+Measured interpretation: naive pooling made 60–61/100 premature approvals
+per replay condition; instruction and lineage made zero in each. Both retained
+21/21 eligible independent approvals. Lineage alone made one premature
+independent approval and five invalid citations. Lineage therefore has no
+observed added replay-decision benefit in this visible-root synthetic setting.
+Confidence error is valid-output-only, so the five failures must be assessed
+alongside it. Intervals reflect 100 synthetic base clusters and cached model
+responses, not repeated model draws or natural-image efficacy.
+
+Next: review the measured report and confirm an integration target. The
+historical pilot and frozen evaluation are preserved; no additional live calls
+or new experimental conditions are part of this reporting task.

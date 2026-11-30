@@ -194,3 +194,26 @@ not establish an additional lineage benefit.34 tests pass and local replay is
 byte-for-byte identical. Results are in `artifacts/jetstream-pilot/`; the updated
 PDF is `output/pdf/562-with-jetstream-preliminary-results.pdf`. Reproduce its
 addendum with `.venv/bin/python scripts/build_jetstream_report.py`.
+
+## Saved 100-instance Jetstream benchmark
+
+The fresh-seed, frozen evaluation completed 1,800/1,800 method-condition
+attempts on 100 paired bases. Gemma correctly read 1,100/1,100 unique synthetic
+image extraction calls; GPT-OSS returned 1,795 valid aggregation probabilities.
+Five lineage citation-schema failures remain in the results and decision
+denominators. All three methods retained 21/21 eligible independent approvals.
+Across exact, resize/JPEG, cropped, and cross-modal replays, naive pooling made
+61/100, 60/100, 61/100, and 60/100 premature approvals; instruction-only and
+lineage each made 0/100 in all four. Lineage made one premature independent
+approval (1/79), versus zero for instruction-only and naive.
+
+See [measured results](docs/hundred-instance-results.md) for every
+method-condition comparison, paired instruction-minus-lineage bootstrap intervals,
+confidence and latency analysis, and the five failure cases. The saved inputs and
+outputs are in `artifacts/evaluation-100-real/`; the submitted five-page report
+with its measured addendum is `output/pdf/562-hundred-instance-results.pdf`.
+Rebuild the addendum with `.venv/bin/python scripts/build_hundred_report.py`.
+The observed result supports duplicate-sensitivity under naive pooling and shows
+no added replay-decision benefit from lineage over explicit dependence guidance
+on these trusted-root, repeated-template synthetic cards. It does not establish
+natural-image or adversarial robustness.
