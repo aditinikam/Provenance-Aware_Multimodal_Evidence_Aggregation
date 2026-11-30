@@ -272,3 +272,61 @@ requested full100 run and its method comparison cannot be reported. No merge to
 `develop` was performed because that branch does not exist locally and the live
 gate/full-run acceptance work remains incomplete. The task branch preserves the
 prepared source and code for continuation without altering the saved pilot.
+
+## Continuation: lab connectivity and live gate
+
+Confirmed client-to-VM TCP22 connectivity outside sandbox. Default SSH auth failed;
+user restored `/tmp/cs562-jetstream.sock`, after which Python3.12.3 on VM was
+reachable. This identifies the last blocked hop as SSH authentication, with an
+earlier transient client route failure. No secret material accessed.
+
+Copied frozen source/code/config to `~/cs562-hundred-20261130` on VM. New-seed
+two-instance live gate completed36/36 valid aggregation outputs,22/22 resolved
+extractions,0 failures. Cached `--replay-only` succeeded. Downloaded snapshot at
+`artifacts/evaluation-100-two-instance`; verified all147 manifest entries,
+truth-separated requests, paired worker calls, and ten contact-sheet pages.
+The100-instance run is now executing with the same cache. `scripts/audit_hundred_run.py`
+will verify completion and paired analysis. No result claim until it finishes.
+
+## Final 100-instance evaluation — November 30, 2026
+
+Network diagnosis: initial sandboxed SSH was denied locally; outside sandbox,
+TCP22 reached149.165.175.89, but SSH default authentication failed. The user
+restored an authenticated control socket. This identifies the remaining blocked
+hop as SSH authentication after the earlier transient client route failure.
+
+The fresh-seed two-instance live gate completed36/36 valid results,22/22
+resolved extractions,0 failures; network-free cached replay passed. Downloaded
+snapshot `artifacts/evaluation-100-two-instance` was audited for147 manifest
+entries, worker pairing, truth/request separation, and ten contact sheets.
+
+The frozen100-base Jetstream run completed1,800/1,800 scheduled attempts,
+1,795 valid probabilities, five citation-schema failures, zero transport stop.
+1,100/1,100 unique Gemma extraction calls were correct on synthetic glyphs.
+100 model-generated structured derivatives inherit parent/root ancestry.
+All five failures are lineage (b010 resize/JPEG; b068/b089/b093 cropped replay;
+b098 cross-modal), and remain in decision denominators. The pilot's two separate
+failures are preserved unchanged. The first36 result rows exactly match the
+independent two-instance snapshot.
+
+Verification performed: `--replay-only` succeeded on the VM; local
+`scripts/audit_hundred_run.py` verified the final manifest,1,800 unique rows,
+paired worker call IDs, derivative ancestry, truth separation, failures, and
+66 instruction-versus-lineage paired contrasts. `scripts/report_hundred_comparison.py`
+exported the 30 requested metric/condition contrasts to a CSV. Full suite:
+37 tests passed. `git diff --check` passed. No Git merge performed.
+
+Result: instruction and lineage each had0/100 premature approvals in all four
+replay conditions and retained21/21 eligible independent approvals. Lineage
+had1/79 premature independent-condition approvals versus0/79 for instruction.
+The instruction baseline again matches lineage on replay decisions; no extra
+lineage benefit is established. Bootstrap intervals resample whole bases,
+conditional on cached responses. Limits: repeated two-glyph templates, visible
+trusted roots, one model pair, and no natural-image or adversarial evaluation.
+The remote VM used `~/cs562-hundred-20261130`; local results are
+`artifacts/evaluation-100-real` and the paired CSV is
+`artifacts/evaluation-100-instruction-vs-lineage.csv`.
+
+Integration: no `develop` branch exists locally or on origin as checked. The
+current `prepare-hundred-instance-benchmark` branch is ready to serve as merge
+source once the target branch is confirmed. No push or merge in this turn.

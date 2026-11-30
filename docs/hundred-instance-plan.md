@@ -51,3 +51,53 @@ Do not run the full command if the two-instance gate fails. Source/config/code
 mismatches reject resume; caches are checksummed. A timeout has unknown outcome
 and is never silently reissued. Generating 100 bases locally does not by itself
 constitute a real-model experiment.
+
+## Connectivity and live gate
+
+On the current session, sandboxed SSH returned `Operation not permitted`. Outside
+the sandbox, TCP port22 connected, while SSH rejected default credentials. The
+user restored an authenticated control socket at `/tmp/cs562-jetstream.sock`.
+Thus the earlier `Network is unreachable` was a transient client-to-VM route;
+the remaining block was SSH authentication, not Jetstream inference. No password
+or private key contents were read.
+
+The new two-instance live gate completed:36/36 valid aggregation outputs,
+22/22 resolved extractions,0 failures. Cached network-free replay completed.
+Local audit verified the147 listed artifact hashes (plus unlisted `.lock` process
+file), six paired conditions for each of two bases, shared worker call IDs across
+methods, ten copied contact sheets, and no evaluator keys in model requests.
+The full100 run was started only after this gate. Final results pending.
+
+## Completed evaluation and analysis
+
+The authenticated connection was restored and the documented gate passed on
+November30:36/36 valid aggregation outputs,22/22 resolved extraction calls,
+zero failures, and a successful cached replay. The compatible run was extended
+to100 bases. It completed1,800/1,800 attempts with1,795 valid outputs and five
+citation-schema failures, all in lineage outputs. Gemma resolved and correctly
+read1,100/1,100 unique extraction calls on these synthetic glyphs.100 actual
+model-generated cross-modal records retained crop parents and acquisition roots.
+The previous ten-instance pilot and its two citation failures remain separate.
+
+The full run was replayed with `--replay-only`. `scripts/audit_hundred_run.py`
+verified the artifact inventory/hashes, complete unique rows, identical first36
+rows, worker-call pairing, provenance, request/truth separation, and failure
+counts. The 37-test suite passes. `scripts/report_hundred_comparison.py` exports
+30 instruction-minus-lineage contrasts to
+`artifacts/evaluation-100-instruction-vs-lineage.csv`; the full paired bootstrap
+output remains in `artifacts/evaluation-100-real/paired_differences.csv`.
+
+Observed condition-level results: instruction and lineage both made0/100
+premature approvals in exact replay, resize/JPEG, cropped replay, and cross-modal
+replay. Both retained21/21 oracle-eligible approvals in the independent condition.
+Lineage made1/79 premature independent-condition approvals; instruction made0/79.
+Lineage had five citation failures (resize/JPEG1, cropped replay3, cross-modal1),
+included in all eligible decision denominators. Confidence-error and latency
+contrasts use paired available outputs and expose their paired base counts.
+These data do not establish added decision benefit from lineage over the explicit
+instruction in this controlled setting. The apparent0/100 rates concern known
+synthetic templates and trusted visible roots; they do not prove general safety.
+
+The requested `develop` integration branch is absent both locally and on origin
+at the time of audit. The verified task branch is the proposed integration source;
+no merge into an unconfirmed target was attempted.
