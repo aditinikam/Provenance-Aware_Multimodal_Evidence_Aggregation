@@ -363,3 +363,6 @@ responses, not repeated model draws or natural-image efficacy.
 Next: review the measured report and confirm an integration target. The
 historical pilot and frozen evaluation are preserved; no additional live calls
 or new experimental conditions are part of this reporting task.
+Reporting changes were committed and pushed on
+`prepare-hundred-instance-benchmark`; no merge was performed because `develop`
+is absent locally and on origin.
