@@ -247,3 +247,28 @@ only10 base clusters, two eligible independent approvals, one cached model sampl
 per call. The instruction baseline already performs well, so a claim of lineage
 superiority is not supported. Future study needs held-out appearances/dependence
 conditions and a predeclared evaluation, not post-hoc removal of citation failures.
+
+## November 30 task: prepare 100-instance benchmark
+
+Branch `prepare-hundred-instance-benchmark` from clean `try-jetstream-vision`.
+Saved pilot audit passed:10 bases,180 rows,290 cached calls,178 valid outputs,
+2 retained citation failures,110 correct extraction calls. Full suite:34 passed
+before changes. Fresh source seed20261130, calibration seed20261131 generated
+at `artifacts/evaluation-100-source`:100 bases,600 paired conditions,300
+acquisitions,10 contact-sheet pages,2400 offline mock method evaluations. Source
+manifest verified. Three scaling tests passed (odd-count balance, full artifact
+coverage, two-instance fake-transport replay). Added pagination copy to real
+outputs and latency field/paired bootstrap metric. `docs/hundred-instance-plan.md`
+freezes the design and commands. Live lab VM at149.165.175.89 is currently
+network-unreachable from this session; real two-instance gate and full100 run
+have not occurred. No claim of completion or merge until verified. Next: restore
+VM access, run and audit two new instances, then100, then merge into develop.
+
+Final local check:37 tests pass. A pagination compatibility regression against the
+older ten-instance source was found and fixed by copying its single sheet when no
+page index exists. SSH to the lab VM failed three times with `Network is unreachable`
+under authorized unsandboxed execution; no new live model call was made. The
+requested full100 run and its method comparison cannot be reported. No merge to
+`develop` was performed because that branch does not exist locally and the live
+gate/full-run acceptance work remains incomplete. The task branch preserves the
+prepared source and code for continuation without altering the saved pilot.
