@@ -217,3 +217,13 @@ The observed result supports duplicate-sensitivity under naive pooling and shows
 no added replay-decision benefit from lineage over explicit dependence guidance
 on these trusted-root, repeated-template synthetic cards. It does not establish
 natural-image or adversarial robustness.
+
+## CS 562 poster
+
+The one-page, 44 x 34 inch landscape poster is
+`output/pdf/cs562-poster-34x44.pdf`. Rebuild it from saved benchmark summaries
+with `.venv/bin/python scripts/build_cs562_poster.py`. Presenter opening,
+short version, likely questions, and printing notes are in
+`docs/poster-speaking-notes.md`. The poster uses actual saved sensor-card images,
+labels the synthetic fixture and real model responses separately, and retains
+the five lineage citation failures and bounded no-added-benefit finding.

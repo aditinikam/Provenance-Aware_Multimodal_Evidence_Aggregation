@@ -366,3 +366,27 @@ or new experimental conditions are part of this reporting task.
 Reporting changes were committed and pushed on
 `prepare-hundred-instance-benchmark`; no merge was performed because `develop`
 is absent locally and on origin.
+
+## CS 562 poster — December 3, 2026
+
+Created task branch `create-cs562-poster`. Added a reproducible one-page ANSI E
+(44 x 34 inch) poster at `output/pdf/cs562-poster-34x44.pdf`, its builder
+`scripts/build_cs562_poster.py`, and `docs/poster-speaking-notes.md` with a
+90-second opening, short version, Q&A, and print checklist. Updated README.
+The poster uses saved actual card images and summary JSON; no model calls or
+new experiment were run. It presents the four 60-61/100 naive replay rates,
+zero instruction/lineage replay approvals, independent corroboration control,
+five lineage citation failures, and the bounded no-added-benefit conclusion.
+
+Verification performed: the saved-run audit passed (1,800 attempts, 1,795
+valid, five failures, 1,100/1,100 unique extraction calls correct); all 37
+unittest tests passed; `git diff --check` passed. The poster builder asserts
+the chart's underlying saved counts. Reopened PDF is one page exactly 44 x
+34 inches with key claims present. The final page was rendered to PNG and
+visually inspected after layout fixes; no clipping was seen. The lab's printing
+service accepts ANSI E PDFs, but the poster has not been submitted or printed.
+
+Limits: poster findings apply to synthetic two-glyph cards with repeated
+appearances and trusted visible roots. Its images are offline-generated assets
+read by a real model in the evaluation. Next: authors review wording and
+submit the PDF with the course's 48-hour lead time, then rehearse the talk.
