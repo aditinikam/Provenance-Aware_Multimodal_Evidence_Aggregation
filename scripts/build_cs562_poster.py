@@ -93,7 +93,7 @@ def main():
     bottom = 235
     ph = top - bottom
     xs = [left, left + col + gap, left + 2 * (col + gap)]
-    for x, title in zip(xs, ["The dependence problem", "Matched evaluation", "What the result means"]):
+    for x, title in zip(xs, ["PROJECT OVERVIEW", "RESULTS", "METHODS + CONCLUSIONS"]):
         panel(c, x, bottom, col, ph, title)
 
     # Left: actual evidence and its shared ancestry.
@@ -156,7 +156,7 @@ def main():
     # Right: exact scope and operational outcome.
     x = xs[2] + 44
     y = top - 150
-    line(c, "Three matched methods", x, y, "Helvetica-Bold", 32, NAVY)
+    line(c, "Methods: one report set, three policies", x, y, "Helvetica-Bold", 30, NAVY)
     y -= 60
     for label, body in [
         ("NAIVE", "Treat each report as new evidence."),
@@ -167,7 +167,7 @@ def main():
         y = wrap(c, body, x + 200, y, col - 290, 26, 36) - 40
     c.setFillColor(PALE)
     c.roundRect(x, y - 225, col - 90, 215, 20, fill=1, stroke=0)
-    line(c, "NO ADDED REPLAY-DECISION BENEFIT", x + 30, y - 62, "Helvetica-Bold", 27, NAVY)
+    line(c, "Conclusion: no added replay benefit", x + 30, y - 62, "Helvetica-Bold", 27, NAVY)
     wrap(c, "Explicit dependence instructions matched lineage on these visible-root synthetic cards.", x + 30, y - 108, col - 150, 27, 37)
     y -= 295
     line(c, "Operational finding", x, y, "Helvetica-Bold", 31, NAVY)

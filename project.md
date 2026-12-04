@@ -414,3 +414,14 @@ external step after author review.
 Final checks: PDF is one page at 44 x 34 inches; extracted labels and
 confidence values agree with saved summary JSON; `git diff --check` passed;
 all 37 unittest tests passed.
+
+## Poster rubric labels — December 4, 2026
+
+The course rubric explicitly asks for overview, methods, visual results, and
+conclusions. Updated poster headings to identify `PROJECT OVERVIEW`, `RESULTS`,
+and `METHODS + CONCLUSIONS`; the method list and conclusion callout are now
+named inside the right panel. Measured figures and experimental design remain
+unchanged. Rebuilt and visually inspected the one-page print PDF; it still
+needs author review and submission for printing.
+Verified PDF text contains all four rubric components and the headline rates,
+the page remains exactly 44 x 34 inches, and `git diff --check` passed.
