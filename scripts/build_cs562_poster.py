@@ -119,6 +119,8 @@ def main():
     c.roundRect(x, yy - 145, col - 90, 122, 18, fill=1, stroke=0)
     line(c, "Oracle: one positive = 0.75", x + 30, yy - 70, "Helvetica-Bold", 28, ORANGE)
     line(c, "Three independent positives = 27/28", x + 30, yy - 110, "Helvetica-Bold", 28, ORANGE)
+    line(c, "Research question", x, yy - 205, "Helvetica-Bold", 31, NAVY)
+    wrap(c, "Can a final decision model avoid counting the same acquisition more than once when workers send transformed images and cross-modal records?", x, yy - 253, col - 90, 26, 37)
 
     # Middle: saved-condition chart.
     x = xs[1] + 44
@@ -169,7 +171,9 @@ def main():
     line(c, "Interpret with care", x, y, "Helvetica-Bold", 31, NAVY)
     y = wrap(c, "Two-glyph synthetic cards reuse appearance templates. Roots are trusted and visible. One cached response per call; no natural images, forged lineage, or adversarial text.", x, y - 48, col - 90, 25, 36)
     y -= 32
-    wrap(c, "Bootstrap intervals describe variation among these 100 synthetic bases, not general model performance.", x, y, col - 90, 24, 34, MUTED)
+    y = wrap(c, "Bootstrap intervals describe variation among these 100 synthetic bases, not general model performance.", x, y, col - 90, 24, 34, MUTED)
+    line(c, "Next test", x, y - 36, "Helvetica-Bold", 31, NAVY)
+    wrap(c, "Try unseen visual templates and natural images, plus related views with an explicit dependence model and provenance that the aggregator cannot simply read from the prompt.", x, y - 82, col - 90, 24, 34)
 
     c.setFillColor(NAVY)
     c.rect(0, 0, W, 180, fill=1, stroke=0)

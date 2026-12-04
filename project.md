@@ -390,3 +390,13 @@ Limits: poster findings apply to synthetic two-glyph cards with repeated
 appearances and trusted visible roots. Its images are offline-generated assets
 read by a real model in the evaluation. Next: authors review wording and
 submit the PDF with the course's 48-hour lead time, then rehearse the talk.
+
+## Poster text revision — December 3, 2026
+
+Responding to a request for more explanatory poster text, added a visible
+research-question paragraph under the evidence example and a next-test paragraph
+under the interpretation, filling unused panel space without changing measured
+claims or the saved experiment. Rebuilt the 44 x 34 inch PDF and visually
+inspected the new full-page render; no overlap or clipping observed. The poster
+still requires author review and print submission. Added `.gitattributes` to
+mark generated PDFs as binary in Git diffs. No model calls were made.
