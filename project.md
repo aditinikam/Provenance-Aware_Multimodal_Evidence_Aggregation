@@ -400,3 +400,17 @@ claims or the saved experiment. Rebuilt the 44 x 34 inch PDF and visually
 inspected the new full-page render; no overlap or clipping observed. The poster
 still requires author review and print submission. Added `.gitattributes` to
 mark generated PDFs as binary in Git diffs. No model calls were made.
+
+## Poster layout rebalance — December 3, 2026
+
+The added paragraphs still left large blank regions, so the poster now uses
+the lower panels for matched-input/truth separation, a confidence-error
+comparison, and the fixed 0.90 decision rule. The error range is generated
+directly from the saved summary, with a valid-output footnote so the five
+lineage failures remain visible. Rebuilt and rendered the one-page ANSI E PDF;
+the final preview was visually inspected for fit and clipping. No experiment
+settings, model calls, or benchmark outputs changed. Printing remains the next
+external step after author review.
+Final checks: PDF is one page at 44 x 34 inches; extracted labels and
+confidence values agree with saved summary JSON; `git diff --check` passed;
+all 37 unittest tests passed.

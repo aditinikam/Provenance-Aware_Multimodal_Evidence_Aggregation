@@ -120,7 +120,11 @@ def main():
     line(c, "Oracle: one positive = 0.75", x + 30, yy - 70, "Helvetica-Bold", 28, ORANGE)
     line(c, "Three independent positives = 27/28", x + 30, yy - 110, "Helvetica-Bold", 28, ORANGE)
     line(c, "Research question", x, yy - 205, "Helvetica-Bold", 31, NAVY)
-    wrap(c, "Can a final decision model avoid counting the same acquisition more than once when workers send transformed images and cross-modal records?", x, yy - 253, col - 90, 26, 37)
+    question_end = wrap(c, "Can a final decision model avoid counting the same acquisition more than once when workers send transformed images and cross-modal records?", x, yy - 253, col - 90, 26, 37)
+    c.setFillColor(PALE)
+    c.roundRect(x, question_end - 185, col - 90, 155, 18, fill=1, stroke=0)
+    line(c, "Matched inputs", x + 28, question_end - 77, "Helvetica-Bold", 28, NAVY)
+    wrap(c, "All methods saw the same cached worker reports. Truth and oracle values stayed outside model requests.", x + 28, question_end - 120, col - 150, 23, 31)
 
     # Middle: saved-condition chart.
     x = xs[1] + 44
@@ -142,6 +146,7 @@ def main():
         c.roundRect(bar_x, yy - 42, 7, 48, 3, fill=1, stroke=0)
         line(c, "0/100 instruction + lineage", bar_x + 20, yy - 28, "Helvetica-Bold", 23, TEAL)
     yy = y - 1000
+    line(c, "Decision threshold: 0.90  |  Oracle counts each acquisition once", x + 8, yy + 35, "Helvetica", 22, MUTED)
     c.setFillColor(PALE)
     c.roundRect(x, yy - 215, col - 90, 200, 20, fill=1, stroke=0)
     line(c, "Independent-acquisition control", x + 30, yy - 65, "Helvetica-Bold", 30, NAVY)
@@ -173,7 +178,14 @@ def main():
     y -= 32
     y = wrap(c, "Bootstrap intervals describe variation among these 100 synthetic bases, not general model performance.", x, y, col - 90, 24, 34, MUTED)
     line(c, "Next test", x, y - 36, "Helvetica-Bold", 31, NAVY)
-    wrap(c, "Try unseen visual templates and natural images, plus related views with an explicit dependence model and provenance that the aggregator cannot simply read from the prompt.", x, y - 82, col - 90, 24, 34)
+    next_end = wrap(c, "Try unseen visual templates and natural images, plus related views with an explicit dependence model and provenance that the aggregator cannot simply read from the prompt.", x, y - 82, col - 90, 24, 34)
+    naive_mae = [by[k, "naive_llm"]["mean_absolute_confidence_error"] for k in conditions]
+    corrected_mae = [by[k, m]["mean_absolute_confidence_error"] for k in conditions for m in ("instruction_llm", "lineage_llm")]
+    c.setFillColor(PALE)
+    c.roundRect(x, next_end - 175, col - 90, 145, 18, fill=1, stroke=0)
+    line(c, "Confidence error on replay cases", x + 28, next_end - 75, "Helvetica-Bold", 27, NAVY)
+    line(c, f"Naive MAE {min(naive_mae):.4f}-{max(naive_mae):.4f}; guided methods <= {max(corrected_mae):.4f}*", x + 28, next_end - 121, "Helvetica", 22, INK)
+    line(c, "*Among valid probabilities; five lineage failures remain counted above.", x + 28, next_end - 153, "Helvetica", 20, MUTED)
 
     c.setFillColor(NAVY)
     c.rect(0, 0, W, 180, fill=1, stroke=0)
