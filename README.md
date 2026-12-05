@@ -1,6 +1,11 @@
 # Provenance-Aware Multimodal Evidence Aggregation
 
-UIUC CS 562 offline pilot. **All worker outputs and aggregation behaviors are deterministic software fixtures, not measured LLM behavior.** The intended future contribution is an empirical multimodal extension; provenance tracking and source counting are prior ideas.
+UIUC CS 562 project with a preserved offline software pilot and a completed
+100-instance real-model evaluation on synthetic images. The default offline path
+uses deterministic fixtures and makes no LLM effectiveness claim; the opt-in
+Jetstream results are identified separately below. The measured finding is that
+naive replay pooling inflated approvals, while explicit dependence guidance and
+trusted lineage matched on replay decisions in this controlled setting.
 
 ## Run
 
@@ -227,3 +232,14 @@ short version, likely questions, and printing notes are in
 `docs/poster-speaking-notes.md`. The poster uses actual saved sensor-card images,
 labels the synthetic fixture and real model responses separately, and retains
 the five lineage citation failures and bounded no-added-benefit finding.
+
+## Integrated final report
+
+`docs/final-report.md` is the completed-project narrative; its rendered PDF is
+`output/pdf/cs562-final-report.pdf`. Rebuild it without model calls using
+`.venv/bin/python scripts/build_final_report.py`. The builder checks the
+printed result table, failure cases, and selected paired contrasts against the
+saved 100-instance artifacts before writing the PDF. The original proposal and
+measured addendum remain preserved separately. `docs/final-report-readiness.md`
+records what is complete, which planned experiments were not run, and the
+author/submission checks still needed.

@@ -425,3 +425,36 @@ unchanged. Rebuilt and visually inspected the one-page print PDF; it still
 needs author review and submission for printing.
 Verified PDF text contains all four rubric components and the headline rates,
 the page remains exactly 44 x 34 inches, and `git diff --check` passed.
+
+## Integrated final report — December 4, 2026
+
+Created task branch `write-final-report` from the clean poster branch. Rewrote
+the prospective proposal and separate addendum into a single completed-project
+report at `docs/final-report.md` and a five-page PDF at
+`output/pdf/cs562-final-report.pdf`. Added a reproducible ReportLab builder,
+`scripts/build_final_report.py`, that checks all six printed result-table rows,
+five failure IDs, selected paired contrasts, and the saved summary before
+rendering a vector results chart. Added `docs/final-report-readiness.md` and a
+README link. The older proposal and addendum remain preserved.
+
+The report integrates the research question, verified prior work, actual
+three-method protocol, six paired conditions, oracle and metric denominators,
+100-base results, citation failures, uncertainty, limitations, reproducibility,
+AI assistance, and a bounded conclusion. It explicitly labels the broader
+proposal's related-view, ablation, reconciliation, adversarial, and real-model
+hash/perceptual work as unrun; no model call or dataset change was made.
+Updated README's former offline-only opening to distinguish the preserved mock
+pilot from the completed opt-in real-model evaluation.
+
+Actual verification: `scripts/audit_hundred_run.py` passed with 1,800 rows,
+1,795 valid probabilities, five failures, and 1,100/1,100 correct unique
+extractions. All 37 unittest tests passed. The report builder passed its
+saved-artifact assertions, PDF extraction confirmed five pages and no stale
+"empirical results unavailable" statement, `git diff --check` passed, and all
+five PDF pages were rendered/visually inspected after pagination fixes.
+
+Remaining before submission: both authors should review the text, author and
+AI-use statements, references, and any course-specific page/format instructions
+not supplied with the rubric. No further experiment is required to support
+the stated controlled-setting claim; broader effectiveness claims would need
+new appearances, less visible/contested ancestry, and repeated model samples.
