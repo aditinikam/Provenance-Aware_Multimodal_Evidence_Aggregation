@@ -247,3 +247,122 @@ only10 base clusters, two eligible independent approvals, one cached model sampl
 per call. The instruction baseline already performs well, so a claim of lineage
 superiority is not supported. Future study needs held-out appearances/dependence
 conditions and a predeclared evaluation, not post-hoc removal of citation failures.
+
+## November 30 task: prepare 100-instance benchmark
+
+Branch `prepare-hundred-instance-benchmark` from clean `try-jetstream-vision`.
+Saved pilot audit passed:10 bases,180 rows,290 cached calls,178 valid outputs,
+2 retained citation failures,110 correct extraction calls. Full suite:34 passed
+before changes. Fresh source seed20261130, calibration seed20261131 generated
+at `artifacts/evaluation-100-source`:100 bases,600 paired conditions,300
+acquisitions,10 contact-sheet pages,2400 offline mock method evaluations. Source
+manifest verified. Three scaling tests passed (odd-count balance, full artifact
+coverage, two-instance fake-transport replay). Added pagination copy to real
+outputs and latency field/paired bootstrap metric. `docs/hundred-instance-plan.md`
+freezes the design and commands. Live lab VM at149.165.175.89 is currently
+network-unreachable from this session; real two-instance gate and full100 run
+have not occurred. No claim of completion or merge until verified. Next: restore
+VM access, run and audit two new instances, then100, then merge into develop.
+
+Final local check:37 tests pass. A pagination compatibility regression against the
+older ten-instance source was found and fixed by copying its single sheet when no
+page index exists. SSH to the lab VM failed three times with `Network is unreachable`
+under authorized unsandboxed execution; no new live model call was made. The
+requested full100 run and its method comparison cannot be reported. No merge to
+`develop` was performed because that branch does not exist locally and the live
+gate/full-run acceptance work remains incomplete. The task branch preserves the
+prepared source and code for continuation without altering the saved pilot.
+
+## Continuation: lab connectivity and live gate
+
+Confirmed client-to-VM TCP22 connectivity outside sandbox. Default SSH auth failed;
+user restored `/tmp/cs562-jetstream.sock`, after which Python3.12.3 on VM was
+reachable. This identifies the last blocked hop as SSH authentication, with an
+earlier transient client route failure. No secret material accessed.
+
+Copied frozen source/code/config to `~/cs562-hundred-20261130` on VM. New-seed
+two-instance live gate completed36/36 valid aggregation outputs,22/22 resolved
+extractions,0 failures. Cached `--replay-only` succeeded. Downloaded snapshot at
+`artifacts/evaluation-100-two-instance`; verified all147 manifest entries,
+truth-separated requests, paired worker calls, and ten contact-sheet pages.
+The100-instance run is now executing with the same cache. `scripts/audit_hundred_run.py`
+will verify completion and paired analysis. No result claim until it finishes.
+
+## Final 100-instance evaluation — November 30, 2026
+
+Network diagnosis: initial sandboxed SSH was denied locally; outside sandbox,
+TCP22 reached149.165.175.89, but SSH default authentication failed. The user
+restored an authenticated control socket. This identifies the remaining blocked
+hop as SSH authentication after the earlier transient client route failure.
+
+The fresh-seed two-instance live gate completed36/36 valid results,22/22
+resolved extractions,0 failures; network-free cached replay passed. Downloaded
+snapshot `artifacts/evaluation-100-two-instance` was audited for147 manifest
+entries, worker pairing, truth/request separation, and ten contact sheets.
+
+The frozen100-base Jetstream run completed1,800/1,800 scheduled attempts,
+1,795 valid probabilities, five citation-schema failures, zero transport stop.
+1,100/1,100 unique Gemma extraction calls were correct on synthetic glyphs.
+100 model-generated structured derivatives inherit parent/root ancestry.
+All five failures are lineage (b010 resize/JPEG; b068/b089/b093 cropped replay;
+b098 cross-modal), and remain in decision denominators. The pilot's two separate
+failures are preserved unchanged. The first36 result rows exactly match the
+independent two-instance snapshot.
+
+Verification performed: `--replay-only` succeeded on the VM; local
+`scripts/audit_hundred_run.py` verified the final manifest,1,800 unique rows,
+paired worker call IDs, derivative ancestry, truth separation, failures, and
+66 instruction-versus-lineage paired contrasts. `scripts/report_hundred_comparison.py`
+exported the 30 requested metric/condition contrasts to a CSV. Full suite:
+37 tests passed. `git diff --check` passed. No Git merge performed.
+
+Result: instruction and lineage each had0/100 premature approvals in all four
+replay conditions and retained21/21 eligible independent approvals. Lineage
+had1/79 premature independent-condition approvals versus0/79 for instruction.
+The instruction baseline again matches lineage on replay decisions; no extra
+lineage benefit is established. Bootstrap intervals resample whole bases,
+conditional on cached responses. Limits: repeated two-glyph templates, visible
+trusted roots, one model pair, and no natural-image or adversarial evaluation.
+The remote VM used `~/cs562-hundred-20261130`; local results are
+`artifacts/evaluation-100-real` and the paired CSV is
+`artifacts/evaluation-100-instruction-vs-lineage.csv`.
+
+Integration: no `develop` branch exists locally or on origin as checked. The
+current `prepare-hundred-instance-benchmark` branch is ready to serve as merge
+source once the target branch is confirmed. No push or merge in this turn.
+
+## Measured-results report — November 30, 2026
+
+Added `docs/hundred-instance-results.md` and updated README with all 18
+method-condition comparisons, instruction-minus-lineage paired intervals,
+confidence/latency observations, and the five citation failure cases. The
+two-page measured addendum at `output/pdf/562-hundred-instance-results.pdf`
+preserves the submitted five-page report. The addendum builder reads frozen
+`summary.json`, `paired_differences.json`, and `results.jsonl`; no new model
+calls were made. Its two pages were rendered and visually inspected.
+
+Actual verification: `scripts/audit_hundred_run.py` passed (1,800 rows,
+1,795 valid, five retained failures, 1,100/1,100 correct extraction calls,
+100 model derivatives, 66 instruction-lineage paired contrasts, and two old
+pilot failures retained). `unittest discover -s tests -v` passed all 37 tests.
+`git diff --check` passed. PDF text comparison confirmed the original five
+pages are unchanged and two addendum pages are present. The local `.venv`
+does not include pytest, so `python -m pytest` was not used as a passing check.
+All 18 documented method-condition rows and ten individually listed paired
+contrasts were checked against saved summary and paired-difference JSON.
+
+Measured interpretation: naive pooling made 60–61/100 premature approvals
+per replay condition; instruction and lineage made zero in each. Both retained
+21/21 eligible independent approvals. Lineage alone made one premature
+independent approval and five invalid citations. Lineage therefore has no
+observed added replay-decision benefit in this visible-root synthetic setting.
+Confidence error is valid-output-only, so the five failures must be assessed
+alongside it. Intervals reflect 100 synthetic base clusters and cached model
+responses, not repeated model draws or natural-image efficacy.
+
+Next: review the measured report and confirm an integration target. The
+historical pilot and frozen evaluation are preserved; no additional live calls
+or new experimental conditions are part of this reporting task.
+Reporting changes were committed and pushed on
+`prepare-hundred-instance-benchmark`; no merge was performed because `develop`
+is absent locally and on origin.

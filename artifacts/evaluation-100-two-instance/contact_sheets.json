@@ -1,0 +1,156 @@
+{
+  "mode": "mock_software_diagnostic_no_vision_extraction",
+  "pages": [
+    {
+      "base_ids": [
+        "b000",
+        "b001",
+        "b002",
+        "b003",
+        "b004",
+        "b005",
+        "b006",
+        "b007",
+        "b008",
+        "b009"
+      ],
+      "path": "contact_sheet.png"
+    },
+    {
+      "base_ids": [
+        "b010",
+        "b011",
+        "b012",
+        "b013",
+        "b014",
+        "b015",
+        "b016",
+        "b017",
+        "b018",
+        "b019"
+      ],
+      "path": "contact_sheet_002.png"
+    },
+    {
+      "base_ids": [
+        "b020",
+        "b021",
+        "b022",
+        "b023",
+        "b024",
+        "b025",
+        "b026",
+        "b027",
+        "b028",
+        "b029"
+      ],
+      "path": "contact_sheet_003.png"
+    },
+    {
+      "base_ids": [
+        "b030",
+        "b031",
+        "b032",
+        "b033",
+        "b034",
+        "b035",
+        "b036",
+        "b037",
+        "b038",
+        "b039"
+      ],
+      "path": "contact_sheet_004.png"
+    },
+    {
+      "base_ids": [
+        "b040",
+        "b041",
+        "b042",
+        "b043",
+        "b044",
+        "b045",
+        "b046",
+        "b047",
+        "b048",
+        "b049"
+      ],
+      "path": "contact_sheet_005.png"
+    },
+    {
+      "base_ids": [
+        "b050",
+        "b051",
+        "b052",
+        "b053",
+        "b054",
+        "b055",
+        "b056",
+        "b057",
+        "b058",
+        "b059"
+      ],
+      "path": "contact_sheet_006.png"
+    },
+    {
+      "base_ids": [
+        "b060",
+        "b061",
+        "b062",
+        "b063",
+        "b064",
+        "b065",
+        "b066",
+        "b067",
+        "b068",
+        "b069"
+      ],
+      "path": "contact_sheet_007.png"
+    },
+    {
+      "base_ids": [
+        "b070",
+        "b071",
+        "b072",
+        "b073",
+        "b074",
+        "b075",
+        "b076",
+        "b077",
+        "b078",
+        "b079"
+      ],
+      "path": "contact_sheet_008.png"
+    },
+    {
+      "base_ids": [
+        "b080",
+        "b081",
+        "b082",
+        "b083",
+        "b084",
+        "b085",
+        "b086",
+        "b087",
+        "b088",
+        "b089"
+      ],
+      "path": "contact_sheet_009.png"
+    },
+    {
+      "base_ids": [
+        "b090",
+        "b091",
+        "b092",
+        "b093",
+        "b094",
+        "b095",
+        "b096",
+        "b097",
+        "b098",
+        "b099"
+      ],
+      "path": "contact_sheet_010.png"
+    }
+  ],
+  "policy": "first acquisition of every base; ten rows per page"
+}

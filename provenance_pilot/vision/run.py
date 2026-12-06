@@ -170,6 +170,9 @@ def run(source,output,config,instances=2,replay_only=False,transport=None):
                         stop=str(exc);result={'probability':None,'citations':[],'status':'failure: stopped_before_request','call_id':None}
                 else:result={'probability':None,'citations':[],'status':'failure: not_attempted_after_stop','call_id':None}
                 row=evaluate(result,{**job,'method':method},reports,truth,mode);row['attempted']=attempted
+                call_id=result.get('call_id')
+                response_path=output/'cache'/(call_id+'.json') if call_id else None
+                row['aggregator_latency_seconds']=read_json(response_path).get('latency_seconds') if response_path and response_path.exists() else None
                 rows.append(row)
             atomic_json(output/'progress.json',{'rows':rows,'sha256':object_hash(rows)})
         status={'mode':mode,'status':'stopped' if stop else 'complete','stop_reason':stop,'instances':instances,
@@ -178,8 +181,14 @@ def run(source,output,config,instances=2,replay_only=False,transport=None):
                 'spending_cap_usd':0,'billing_disabled_user_confirmed':config['billing_disabled_confirmed'],'lab_allocation_confirmed':config.get('allocation_confirmed',False),'paid_fallback':False}
         export(output,rows,workers,registry,truth,config,status)
         atomic_json(output/'evidence_index.json',[{'evidence_id':eid,'sha256':digest(data),'source_path':str(Path(source)/index[eid]['path']) if eid in index else 'evidence/'+eid+'.json'} for eid,data in payloads.items() if eid in {r['evidence_id'] for r in workers.values()}])
-        for name in ('contact_sheet.png','controls_contact_sheet.png'):
-            atomic_bytes(output/name,(Path(source)/name).read_bytes())
+        sheets_path=Path(source)/'contact_sheets.json'
+        if sheets_path.exists():
+            for sheet in read_json(sheets_path)['pages']:
+                name=sheet['path'];atomic_bytes(output/name,(Path(source)/name).read_bytes())
+            atomic_bytes(output/'contact_sheets.json',sheets_path.read_bytes())
+        else:
+            atomic_bytes(output/'contact_sheet.png',(Path(source)/'contact_sheet.png').read_bytes())
+        atomic_bytes(output/'controls_contact_sheet.png',(Path(source)/'controls_contact_sheet.png').read_bytes())
         atomic_json(output/'manifest.json',{str(p.relative_to(output)):digest(p.read_bytes()) for p in output.rglob('*') if p.is_file() and p.name not in ('.lock','manifest.json')})
         return status
 

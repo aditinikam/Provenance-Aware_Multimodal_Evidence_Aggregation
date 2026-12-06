@@ -6,7 +6,7 @@ from .transformations import CONDITIONS, METHODS, MODE
 
 METRICS = ('confidence_inflation','absolute_confidence_error','brier',
            'premature_approval','incorrect_approval','legitimate_approval_retention',
-           'false_merge_rate','false_split_rate','abstention_rate','failure_rate')
+           'false_merge_rate','false_split_rate','abstention_rate','failure_rate','aggregator_latency_seconds')
 
 
 def blocks(rows, conditions=CONDITIONS, methods=METHODS):
@@ -31,8 +31,8 @@ def resample_blocks(rows, selected_ids):
 
 
 def contribution(row, metric):
-    if metric in ('confidence_inflation','absolute_confidence_error','brier'):
-        return (row[metric],1) if row[metric] is not None else (0,0)
+    if metric in ('confidence_inflation','absolute_confidence_error','brier','aggregator_latency_seconds'):
+        return (row.get(metric),1) if row.get(metric) is not None else (0,0)
     if metric == 'premature_approval':
         eligible = not row['oracle_approved']
         return int(eligible and row['approved']),int(eligible)
