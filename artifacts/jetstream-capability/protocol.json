@@ -1,0 +1,9 @@
+{
+  "endpoint": "https://llm.jetstream-cloud.org/gemma-4-31b-it/v1/",
+  "model": "gemma-4-31b-it",
+  "paid_fallback": false,
+  "planned_requests": 2,
+  "prompt": "Read the digit displayed in the image. Return only 0 or 1.",
+  "purpose": "capability check, not held-out performance evaluation",
+  "retries": 0
+}
