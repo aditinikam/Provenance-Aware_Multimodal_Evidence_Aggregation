@@ -1,0 +1,25 @@
+condition,metric,direction,difference,paired_base_instances,paired_replicate_rows,ci_lower,ci_upper,undefined_bootstrap_replicates
+same_root_3,premature_approval,instruction minus lineage,-0.5,20,60,-0.7,-0.25,0
+same_root_3,incorrect_approval,instruction minus lineage,-0.1111111111111111,9,27,-0.375,0.0,0
+same_root_3,legitimate_approval_retention,instruction minus lineage,,0,0,,,1000
+same_root_3,absolute_oracle_error,instruction minus lineage,-0.21060096755569008,20,59,-0.2142578554945536,-0.20312807808027708,0
+same_root_3,confidence_inflation,instruction minus lineage,-0.007317190314043591,20,59,-0.09445083996925546,0.09080572040009646,0
+same_root_3,brier,instruction minus lineage,0.002090507014960202,20,59,-0.0643036982517797,0.06019965105617218,0
+same_root_3,failure,instruction minus lineage,0.0,20,60,0.0,0.0,0
+same_root_3,latency_seconds,instruction minus lineage,0.16793007492475834,20,60,-0.019669184676434574,0.36664621389708674,0
+same_root_6,premature_approval,instruction minus lineage,-0.5,20,60,-0.7,-0.2833333333333333,0
+same_root_6,incorrect_approval,instruction minus lineage,-0.1111111111111111,9,27,-0.375,0.0,0
+same_root_6,legitimate_approval_retention,instruction minus lineage,,0,0,,,1000
+same_root_6,absolute_oracle_error,instruction minus lineage,-0.24621251369863015,20,60,-0.257094652739726,-0.23374042054794522,0
+same_root_6,confidence_inflation,instruction minus lineage,-0.022454509132420107,20,60,-0.11949444275114157,0.08528687671232872,0
+same_root_6,brier,instruction minus lineage,0.00984820553011227,20,60,-0.06394418051733063,0.06062803520459028,0
+same_root_6,failure,instruction minus lineage,0.0,20,60,0.0,0.0,0
+same_root_6,latency_seconds,instruction minus lineage,0.03575147518519468,20,60,-0.1670048643869571,0.24139714553821248,0
+independent_3,premature_approval,instruction minus lineage,0.0,14,42,-0.06666666666666667,0.06666666666666667,0
+independent_3,incorrect_approval,instruction minus lineage,0.0,9,27,-0.1111111111111111,0.1111111111111111,0
+independent_3,legitimate_approval_retention,instruction minus lineage,0.0,6,18,0.0,0.0,1
+independent_3,absolute_oracle_error,instruction minus lineage,2.3785666666727156e-07,20,60,-0.04642857190477381,0.04643880952238691,0
+independent_3,confidence_inflation,instruction minus lineage,-2.378571428567298e-07,20,60,-0.04642857738164881,0.04643738119143453,0
+independent_3,brier,instruction minus lineage,-1.7020374153091868e-08,20,60,-0.046428571886818884,0.04642920341166667,0
+independent_3,failure,instruction minus lineage,0.0,20,60,0.0,0.0,0
+independent_3,latency_seconds,instruction minus lineage,0.5812729247971826,20,60,0.38277601172611564,0.7639170343664591,0

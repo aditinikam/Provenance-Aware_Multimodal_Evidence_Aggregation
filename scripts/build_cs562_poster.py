@@ -1,4 +1,4 @@
-"""Build a print-size CS 562 poster from the frozen saved benchmark."""
+"""Build a print-size CS 562 poster from saved benchmark and exploratory follow-ups."""
 import json
 from pathlib import Path
 
@@ -10,6 +10,8 @@ from reportlab.pdfgen import canvas
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "artifacts/evaluation-100-real/summary.json"
+STRESS = ROOT / "artifacts/provenance-stress-20261205-v3-main-complete/analysis.json"
+CANONICAL = ROOT / "artifacts/canonical-lineage-20261206-complete/analysis.json"
 SOURCE = ROOT / "artifacts/evaluation-100-source/evidence"
 OUTPUT = ROOT / "output/pdf/cs562-poster-34x44.pdf"
 W, H = 44 * 72, 34 * 72
@@ -58,6 +60,17 @@ def panel(c, x, y, w, h, title):
 
 def main():
     summary = json.loads(DATA.read_text())
+    stress = json.loads(STRESS.read_text())
+    canonical = json.loads(CANONICAL.read_text())
+    stress_by = {(r["condition"], r["method"]): r for r in stress["summary"]}
+    canonical_by = {r["condition"]: r for r in canonical["summary"]}
+    assert all(stress_by[k, "instruction_llm"]["premature_approval_numerator"] == 0 and
+               stress_by[k, "lineage_llm"]["premature_approval_numerator"] == 60 and
+               stress_by[k, "lineage_llm"]["premature_approval_denominator"] == 100
+               for k in ("same_root_3", "same_root_6"))
+    assert all(canonical_by[k]["premature_approval_numerator"] == 0 and
+               canonical_by[k]["premature_approval_denominator"] == 60
+               for k in ("same_root_3", "same_root_6"))
     by = {(r["condition"], r["method"]): r for r in summary}
     conditions = ["exact_replay", "resized_jpeg", "cropped_replay", "cross_modal"]
     assert len(summary) == 18
@@ -82,10 +95,10 @@ def main():
     c.setFillColor(PALE)
     c.roundRect(95, H - 590, W - 190, 190, 25, fill=1, stroke=0)
     line(c, "REPLAYED EVIDENCE INFLATED NAIVE APPROVALS", 143, H - 460, "Helvetica-Bold", 44, NAVY)
-    line(c, "60-61 / 100", 143, H - 540, "Helvetica-Bold", 65, ORANGE)
-    line(c, "naive premature approvals per replay condition", 650, H - 530, "Helvetica", 31, INK)
-    line(c, "0 / 100", 1930, H - 540, "Helvetica-Bold", 65, TEAL)
-    line(c, "instruction and lineage, each", 2295, H - 530, "Helvetica", 30, INK)
+    line(c, "60-61", 143, H - 540, "Helvetica-Bold", 65, ORANGE)
+    line(c, "naive premature approvals in each 100-case replay condition", 455, H - 530, "Helvetica", 29, INK)
+    line(c, "ZERO", 1930, H - 540, "Helvetica-Bold", 65, TEAL)
+    line(c, "with instruction or lineage", 2205, H - 530, "Helvetica", 30, INK)
 
     left, gap = 95, 35
     col = (W - 2 * left - 2 * gap) / 3
@@ -141,17 +154,17 @@ def main():
         n = by[key, "naive_llm"]["premature_approval_numerator"]
         c.setFillColor(ORANGE)
         c.roundRect(bar_x, yy + 30, chart_w * n / 70, 48, 8, fill=1, stroke=0)
-        line(c, f"{n}/100 naive", bar_x + chart_w * n / 70 + 14, yy + 43, "Helvetica-Bold", 23, ORANGE)
+        line(c, f"{n} naive", bar_x + chart_w * n / 70 + 14, yy + 43, "Helvetica-Bold", 23, ORANGE)
         c.setFillColor(TEAL)
         c.roundRect(bar_x, yy - 42, 7, 48, 3, fill=1, stroke=0)
-        line(c, "0/100 instruction + lineage", bar_x + 20, yy - 28, "Helvetica-Bold", 23, TEAL)
+        line(c, "none with instruction or lineage", bar_x + 20, yy - 28, "Helvetica-Bold", 23, TEAL)
     yy = y - 1000
     line(c, "Decision threshold: 0.90  |  Oracle counts each acquisition once", x + 8, yy + 35, "Helvetica", 22, MUTED)
     c.setFillColor(PALE)
     c.roundRect(x, yy - 215, col - 90, 200, 20, fill=1, stroke=0)
     line(c, "Independent-acquisition control", x + 30, yy - 65, "Helvetica-Bold", 30, NAVY)
-    line(c, "21/21 eligible approvals retained by all methods", x + 30, yy - 115, "Helvetica", 25, INK)
-    line(c, "Lineage: 1/79 premature; instruction: 0/79", x + 30, yy - 158, "Helvetica", 25, INK)
+    line(c, "All 21 eligible approvals retained by every method", x + 30, yy - 115, "Helvetica", 25, INK)
+    line(c, "Of 79 ineligible: lineage approved 1; instruction approved none", x + 30, yy - 158, "Helvetica", 23, INK)
 
     # Right: exact scope and operational outcome.
     x = xs[2] + 44
@@ -174,18 +187,15 @@ def main():
     y = wrap(c, "1,795/1,800 valid aggregation outputs. Five lineage responses cited an acquisition root instead of a supplied report ID and failed schema validation.", x, y - 48, col - 90, 26, 38)
     y -= 44
     line(c, "Interpret with care", x, y, "Helvetica-Bold", 31, NAVY)
-    y = wrap(c, "Two-glyph synthetic cards reuse appearance templates. Roots are trusted and visible. One cached response per call; no natural images, forged lineage, or adversarial text.", x, y - 48, col - 90, 25, 36)
-    y -= 32
-    y = wrap(c, "Bootstrap intervals describe variation among these 100 synthetic bases, not general model performance.", x, y, col - 90, 24, 34, MUTED)
-    line(c, "Next test", x, y - 36, "Helvetica-Bold", 31, NAVY)
-    next_end = wrap(c, "Try unseen visual templates and natural images, plus related views with an explicit dependence model and provenance that the aggregator cannot simply read from the prompt.", x, y - 82, col - 90, 24, 34)
-    naive_mae = [by[k, "naive_llm"]["mean_absolute_confidence_error"] for k in conditions]
-    corrected_mae = [by[k, m]["mean_absolute_confidence_error"] for k in conditions for m in ("instruction_llm", "lineage_llm")]
+    y = wrap(c, "The original benchmark used repeated two-glyph cards, visible trusted roots, and one cached response per call; it did not test natural images or forged lineage.", x, y - 48, col - 90, 25, 36)
+    y -= 50
+    line(c, "Exploratory follow-ups", x, y, "Helvetica-Bold", 31, NAVY)
+    follow_end = wrap(c, "Opaque ancestry, 100 bases: instruction had no premature approvals; the grouped lineage interface had 60 of 100 in each one-root condition.", x, y - 46, col - 90, 23, 33)
+    follow_end = wrap(c, "Post-hoc repair, 20 bases x 3 responses: one citation per root had no premature approvals in 120 one-root responses.", x, follow_end - 8, col - 90, 23, 33)
+    follow_end = wrap(c, "Held-out vision: 60 of 60 font responses and 24 of 24 easy cat/dog photo responses correct; 28 distinct images total.", x, follow_end - 8, col - 90, 23, 33)
     c.setFillColor(PALE)
-    c.roundRect(x, next_end - 175, col - 90, 145, 18, fill=1, stroke=0)
-    line(c, "Confidence error on replay cases", x + 28, next_end - 75, "Helvetica-Bold", 27, NAVY)
-    line(c, f"Naive MAE {min(naive_mae):.4f}-{max(naive_mae):.4f}; guided methods <= {max(corrected_mae):.4f}*", x + 28, next_end - 121, "Helvetica", 22, INK)
-    line(c, "*Among valid probabilities; five lineage failures remain counted above.", x + 28, next_end - 153, "Helvetica", 20, MUTED)
+    c.roundRect(x, follow_end - 122, col - 90, 100, 18, fill=1, stroke=0)
+    wrap(c, "Interpretation: prompt and citation format changed together in the repair; trusted roots alone do not guarantee correct model counting.", x + 24, follow_end - 60, col - 140, 21, 28)
 
     c.setFillColor(NAVY)
     c.rect(0, 0, W, 180, fill=1, stroke=0)

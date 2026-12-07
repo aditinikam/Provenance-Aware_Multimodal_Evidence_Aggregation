@@ -17,6 +17,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "docs/final-report.md"
 SUMMARY = ROOT / "artifacts/evaluation-100-real/summary.json"
 RESULTS = ROOT / "artifacts/evaluation-100-real/results.jsonl"
+WORKERS = ROOT / "artifacts/evaluation-100-real/worker_reports.jsonl"
 PAIRED = ROOT / "artifacts/evaluation-100-real/paired_differences.json"
 OUTPUT = ROOT / "output/pdf/cs562-final-report.pdf"
 NAVY = colors.HexColor("#15333e")
@@ -92,6 +93,16 @@ def validate_source(text, summary):
         )
         assert expected in text, name
     rows = [json.loads(line) for line in RESULTS.read_text().splitlines()]
+    worker = {r["evidence_id"]: r for r in (json.loads(line) for line in WORKERS.read_text().splitlines())}
+    for base, condition, method in (("b013", "exact_replay", "naive_llm"),
+                                    ("b015", "cropped_replay", "naive_llm"),
+                                    ("b057", "independent_raster", "lineage_llm")):
+        case = next(r for r in rows if (r["base_id"], r["condition"], r["method"]) == (base, condition, method))
+        assert all(worker[eid]["observation"] == 0 for eid in case["report_ids"])
+        assert case["probability"] == 27/28 and case["approved"]
+        assert base in text
+    assert next(r for r in rows if (r["base_id"], r["condition"], r["method"]) ==
+                ("b057", "independent_raster", "lineage_llm"))["oracle_posterior"] == 1/28
     failures = [(r["base_id"], r["condition"], r["method"]) for r in rows if r["status"].startswith("failure:")]
     assert failures == [("b010", "resized_jpeg", "lineage_llm"), ("b068", "cropped_replay", "lineage_llm"),
                         ("b089", "cropped_replay", "lineage_llm"), ("b093", "cropped_replay", "lineage_llm"),

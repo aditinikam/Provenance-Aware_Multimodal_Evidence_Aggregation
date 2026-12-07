@@ -1,0 +1,7 @@
+{
+  "source": "artifacts/evaluation-100-real",
+  "prior": 0.5,
+  "reliability": 0.75,
+  "threshold": 0.9,
+  "interpretation": "Deterministic diagnostic on cached model observations; no new perception or model sampling."
+}

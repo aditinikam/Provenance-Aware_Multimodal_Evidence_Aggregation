@@ -1,6 +1,6 @@
 # Project memory
 
-Updated November 8, 2026 (America/Chicago). Branch: `try-jetstream-vision`.
+Updated December 6, 2026 (America/Chicago). Branch: `run-follow-up-experiments`.
 
 ## Persistent instructions
 
@@ -12,7 +12,40 @@ Truth/oracle values must stay outside worker/model inputs. Unknown ancestry and
 unresolved conflicting root interpretations must not become independent support.
 Mock diagnostics are never empirical LLM findings.
 
-## Objective and current status
+## Current status
+
+The original 100-base real-model benchmark remains frozen. The poster and final
+report now include separately labeled exploratory follow-up findings. New
+exploratory follow-ups on `run-follow-up-experiments` are complete: a 100-base
+opaque-ancestry aggregation main arm, a 20-base three-response repeat arm,
+20 held-out font images, eight attributed natural photos, a deterministic
+trusted-root comparator, and a post-hoc 20-base canonical-lineage interface
+diagnostic. The full findings and denominators are in
+`docs/follow-up-results.md`. The original benchmark audit and 49 tests pass.
+The branch contains uncommitted prior poster/report work plus new code,
+documentation, and raw artifacts; no push or merge was done. Next scientific
+step: preregister a prompt-versus-format ablation on fresh bases if the
+interface mechanism needs causal separation. The original benchmark numbers
+remain unchanged in the updated poster and report.
+
+## Poster and report update — December 6
+
+Added the saved opaque-ancestry main result, the separately labeled post-hoc
+20-base interface repair, and the held-out vision checks to the poster and
+integrated report. The report also covers the repeat arm and deterministic
+comparator; it keeps all follow-up attempts separate from the original 1,800.
+Rebuilt both PDFs from local artifacts without model calls. Verification:
+`scripts/audit_followup_results.py` passed (900 main, 540 repeat, 180 repair,
+84 vision responses); 49 unit tests passed; report builder's frozen-result
+checks passed; the six-page report PDF contains the follow-up section and
+counts; the 44 x 34 inch poster rendered and was visually inspected after
+adjusting a panel overlap; `git diff --check` passed. The exploratory stress
+still confounds prompt wording with citation representation, the repair is
+post-hoc and small, and the natural-photo sample is easy and limited. Next:
+authors should review wording and print proof; preregister a fresh prompt x
+format ablation before making a causal mechanism claim. No commit/push.
+
+## Historical Jetstream pilot status — November 8
 
 UIUC CS 562: provenance-aware multimodal evidence aggregation. Distinguish extra
 representations of one acquisition from genuinely independent acquisitions.
@@ -38,7 +71,7 @@ no incremental decision benefit from lineage is established in this pilot.
 Lineage also has two citation failures and one resize/JPEG probability error.
 These are actual model responses on synthetic cards, not general efficacy claims.
 
-## Current implementation
+## Implementation notes from November 8
 
 - Original dependency-free offline pilot: ten balanced seeded instances, prior .5,
   sensor reliability .75, three workers, approval gate .90. Three conditions and
@@ -458,3 +491,155 @@ AI-use statements, references, and any course-specific page/format instructions
 not supplied with the rubric. No further experiment is required to support
 the stated controlled-setting claim; broader effectiveness claims would need
 new appearances, less visible/contested ancestry, and repeated model samples.
+
+## Poster reviewer Q&A and case audit — December 5, 2026
+
+Created task branch `prepare-poster-reviewer-answers` from the clean final-report
+branch. Audited saved per-instance and worker rows for questions about the
+instruction/lineage null result, 60-61 naive approvals, 21 eligible independent
+approvals, five citation failures, and the single lineage control error. Added
+`docs/poster-reviewer-qa.md`, linked it from speaking notes and README, and
+updated the final report's results/failure analysis plus its generated PDF.
+No new model calls, dataset changes, or post-hoc result repairs were made.
+
+Case-level findings: the first acquisition read 1 on 60 bases (42 Y=1,
+18 Y=0) and 0 on 40 (32 Y=0, 8 Y=1). Naive exact replay `b013` and cropped
+replay `b015` each returned 27/28 and approved despite three displayed zeros.
+Lineage independent case `b057` returned 27/28 on three distinct zero readings,
+while its oracle was 1/28; naive/instruction were near 1/28. The five lineage
+schema failures cited root IDs in place of report IDs. Possible ID-type
+confusion is a hypothesis; no prompt ablation was run.
+
+The rebuilt final report remains five pages; the updated result/discussion pages
+were rendered and visually inspected. Verification: `scripts/audit_hundred_run.py`
+passed (1,800 rows, 1,795 valid, five failures, 1,100/1,100 extraction calls),
+all 37 unittest tests passed, the report builder's new case assertions passed,
+and `git diff --check` passed. Next: both authors review the case explanations
+before submission.
+
+## Poster count labels — December 5, 2026
+
+Revised the poster's slash-form approval counts to plain-language labels:
+"ZERO" and "none" for guided replay approvals, with "100 cases in each replay
+condition" stated above the chart. The independent control now says all 21
+eligible approvals were retained and identifies the 79 ineligible cases in
+words. The underlying saved counts and analysis are unchanged. Rebuilt the
+poster PDF, rendered its single page, visually inspected the layout, and ran
+`git diff --check`. No model calls or new evaluation were run. Next: author
+review and print submission.
+
+## Follow-up experiment preparation — December 5, 2026
+
+Created task branch `design-follow-up-experiments`, carrying forward the
+uncommitted poster/report edits without discarding them. Added
+`docs/follow-up-experiment-design.md` for provenance stress, held-out
+appearances/natural images, repeated responses and smaller models, plus a
+deterministic trusted-root Bayesian comparator. These are proposed tests, not
+new empirical claims. Added `scripts/deterministic_baseline.py` and focused
+tests; it uses cached worker observations and trusted provenance for estimation,
+then reads oracle values only for evaluation. README links the design and exact
+offline command.
+
+Actual verification: all 40 unit tests passed, `git diff --check` passed, and
+the deterministic script ran against the hashed saved 100-base artifacts in a
+temporary output directory. It produced 600 rows, all valid, with zero
+premature approvals and zero mean absolute oracle error in each condition;
+all 21 eligible independent approvals were retained. This exact agreement is
+expected because the cached model readings matched their evaluator values.
+No new model call, new image corpus, smaller-model check, or repeated-response
+experiment was performed. Next: choose and license a natural-image corpus,
+verify a smaller lab model endpoint/allocation, freeze the new dataset and
+prompts, then run the proposed two-base gate before any larger live study.
+
+## Follow-up experiments in progress — December 5, 2026
+
+Created `run-follow-up-experiments` while preserving prior uncommitted work.
+The new opaque-ancestry aggregator stress runner uses the frozen 100-base
+Gemma reports and makes new GPT-OSS 120B calls across three matched methods,
+three conditions, and three response replicates. Its first two-base gate had
+54 valid responses but failed replay because graph nodes came from an unordered
+set. The version 1 output is retained locally and on the VM and excluded from analysis. Version 2
+sorts graph nodes before seeded shuffling and hashes the runner in its resolved
+configuration. Its fresh two-base gate returned 54/54 valid outputs, replayed
+without network, and passed a local request/truth-separation audit. The
+100-base extension was stopped after 928 saved rows (including two schema
+failures) because a code audit found that lineage's
+consolidated input omitted the worker descriptions present in instruction's
+input. The partial version 2 output is preserved and excluded from method
+conclusions. Version 3 retains the descriptions and freezes a 100-base
+single-response main arm plus a separate 20-base, three-response repeat arm.
+The analysis audit now checks that naive, instruction, and lineage receive the
+same multiset of model observations and descriptions. It rejects the saved
+version 2 gate and passes the version 3 gate. Version 3 main's two-base gate
+returned 18/18 valid outputs, replayed from cache, and passed local audit.
+The version 3 main arm later completed 900/900 rows (898 valid, two naive
+citation-ID typo failures), replayed from cache, and passed the local
+matched-content/truth-separation/coverage audit. Instruction had zero
+premature approvals in both one-root conditions; lineage had 60/100 in each,
+and naive had 59/100 and 60/100. All methods retained 21/21 eligible
+independent approvals; lineage had one premature approval among 79
+ineligible. The saved chart was visually inspected. This reflects the
+version 3 prompt/interface: lineage saw all derivative IDs inside grouped
+rows and received a shorter instruction, so the difference does not isolate
+trusted-ancestry effectiveness. The separate 20-base, three-response repeat
+arm completed 540/540 attempts (539 valid, one model abstention, no failures),
+replayed from cache, and passed the local matched-content and request audits.
+Across its 60 one-root three-report responses per method, premature approvals
+were 30 naive, zero instruction, and 30 lineage; for six-report responses they
+were 30, one, and 31. These repeats are clustered within 20 bases and remain
+separate from the 100-base main arm.
+The post-hoc, explicitly exploratory one-citation-per-root diagnostic then
+completed 180/180 valid outputs across 20 bases and three response replicates,
+with no premature one-root approvals and all 18 eligible independent
+approvals retained. It replayed from cache and passed local source pairing,
+one-visible-citation-per-root, and request/truth-separation checks. Its prompt
+and representation both changed after the version 3 outcome, so improvement
+cannot be attributed to only one change or treated as confirmatory evidence.
+
+Generated 20 balanced held-out font glyphs (seed 20261207) and selected eight
+attributed Wikimedia Commons cat/dog photos under CC BY/CC BY-SA licenses.
+Image manifests contain byte hashes; evaluator labels are separate. The font
+contact sheet and natural-photo contact sheet were visually inspected. The
+Gemma font check completed 60/60 correct responses across 20 images and three
+replicates; the natural-photo check completed 24/24 correct responses across
+eight selected images and three replicates. Both two-image gates and full runs
+replayed from cache. Audits found no evaluator labels in model requests;
+natural-photo requests also exclude filenames/source metadata. These small,
+easy-appearance checks do not establish broad generalization. The user chose
+to use only the verified 120B aggregator, so no smaller-model arm will run.
+
+Actual verification: all 49 unit tests passed; `git diff --check` found no
+whitespace errors (Git printed only a line-ending warning for the unchanged
+pilot CSV); `scripts/audit_hundred_run.py` passed; the original offline pilot
+command still ran. Both vision summaries were evaluated locally after response
+capture. The completed main and repeat stress arms and canonical diagnostic
+passed network-free replay and local audits. Main-arm whole-base paired
+intervals, token/latency summaries, failure details, and a visually inspected
+comparison chart are saved in `analysis.json` and companion files. No smaller
+aggregator was tested, per the user's choice. Next: review the exploratory
+results with the authors and, if desired, preregister a prompt-versus-format
+ablation on fresh bases before changing the poster's original claim.
+
+## Follow-up final audit — December 6, 2026
+
+Branch `run-follow-up-experiments` retains the prior uncommitted poster/report
+edits and the new experimental code, data, raw caches, and reports. The original
+100-base poster result and PDF remain unchanged by follow-up outcomes. Added
+`docs/follow-up-results.md`, source attribution, a diagnostic protocol, and
+poster speaking/Q&A notes that explicitly separate later exploratory findings
+from the printed poster. No smaller aggregator was run, per user direction;
+no new dependence model for related views or forged-lineage study was added.
+Final checks on December 6: 49 unittest tests passed; the original saved
+100-base audit passed (1,800 rows, 1,795 valid, five retained failures);
+`scripts/audit_vision_followups.py` passed both source-hash and request
+boundaries (60/60 font and 24/24 selected-photo responses correct);
+both stress analyses regenerated from saved caches (900 main and 540 repeat
+rows); canonical analysis regenerated all 180 responses with paired worker
+call IDs and one model-visible citation per root;
+`scripts/audit_followup_results.py` checked the report's headline counts;
+`git diff --check` had no whitespace errors, only an existing pilot CSV
+line-ending warning. The original offline pilot command ran and wrote 90 mock
+diagnostics. All included live arms passed cache-only replay before local analysis;
+the excluded version 1 gate failed replay as documented above.
+The main comparison PNG was visually inspected and uses plain-language zero
+labels. No commit, push, or poster-print submission was performed in this turn.

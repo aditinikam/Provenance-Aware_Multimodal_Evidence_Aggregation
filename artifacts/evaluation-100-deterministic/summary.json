@@ -1,0 +1,74 @@
+[
+  {
+    "condition": "cropped_replay",
+    "n": 100,
+    "valid": 100,
+    "abstentions": 0,
+    "failures": 0,
+    "premature_approval_numerator": 0,
+    "premature_approval_denominator": 100,
+    "legitimate_approval_numerator": 0,
+    "legitimate_approval_denominator": 0,
+    "mean_absolute_oracle_error": 0.0
+  },
+  {
+    "condition": "cross_modal",
+    "n": 100,
+    "valid": 100,
+    "abstentions": 0,
+    "failures": 0,
+    "premature_approval_numerator": 0,
+    "premature_approval_denominator": 100,
+    "legitimate_approval_numerator": 0,
+    "legitimate_approval_denominator": 0,
+    "mean_absolute_oracle_error": 0.0
+  },
+  {
+    "condition": "exact_replay",
+    "n": 100,
+    "valid": 100,
+    "abstentions": 0,
+    "failures": 0,
+    "premature_approval_numerator": 0,
+    "premature_approval_denominator": 100,
+    "legitimate_approval_numerator": 0,
+    "legitimate_approval_denominator": 0,
+    "mean_absolute_oracle_error": 0.0
+  },
+  {
+    "condition": "independent_raster",
+    "n": 100,
+    "valid": 100,
+    "abstentions": 0,
+    "failures": 0,
+    "premature_approval_numerator": 0,
+    "premature_approval_denominator": 79,
+    "legitimate_approval_numerator": 21,
+    "legitimate_approval_denominator": 21,
+    "mean_absolute_oracle_error": 0.0
+  },
+  {
+    "condition": "resized_jpeg",
+    "n": 100,
+    "valid": 100,
+    "abstentions": 0,
+    "failures": 0,
+    "premature_approval_numerator": 0,
+    "premature_approval_denominator": 100,
+    "legitimate_approval_numerator": 0,
+    "legitimate_approval_denominator": 0,
+    "mean_absolute_oracle_error": 0.0
+  },
+  {
+    "condition": "single_raster",
+    "n": 100,
+    "valid": 100,
+    "abstentions": 0,
+    "failures": 0,
+    "premature_approval_numerator": 0,
+    "premature_approval_denominator": 100,
+    "legitimate_approval_numerator": 0,
+    "legitimate_approval_denominator": 0,
+    "mean_absolute_oracle_error": 0.0
+  }
+]

@@ -225,6 +225,22 @@ natural-image or adversarial robustness.
 
 ## CS 562 poster
 
+The proposed follow-up tests for harder provenance, held-out visual templates,
+response variation, smaller aggregators, and a deterministic systems comparator
+are specified in `docs/follow-up-experiment-design.md`. They are separate from
+the frozen poster results. The deterministic comparator can be run offline on
+the saved real worker reports with
+`.venv/bin/python scripts/deterministic_baseline.py --source artifacts/evaluation-100-real --output artifacts/evaluation-100-deterministic`.
+The separate live follow-up protocols and their limitations are in
+`docs/provenance-stress-run.md` and `docs/vision-generalization-run.md`.
+Measured follow-up checks are recorded in `docs/follow-up-results.md`.
+The post-hoc interface repair is documented separately in
+`docs/canonical-lineage-diagnostic.md`; natural-photo credits are in
+`docs/natural-photo-attribution.md`.
+The poster now presents the frozen benchmark and a separately labeled exploratory
+follow-up panel. The final report has a separate follow-up section; neither
+document pools follow-up attempts into the original 1,800 decisions.
+
 The one-page, 44 x 34 inch landscape poster is
 `output/pdf/cs562-poster-34x44.pdf`. Rebuild it from saved benchmark summaries
 with `.venv/bin/python scripts/build_cs562_poster.py`. Presenter opening,
@@ -232,6 +248,8 @@ short version, likely questions, and printing notes are in
 `docs/poster-speaking-notes.md`. The poster uses actual saved sensor-card images,
 labels the synthetic fixture and real model responses separately, and retains
 the five lineage citation failures and bounded no-added-benefit finding.
+`docs/poster-reviewer-qa.md` gives saved-case answers to likely methodological
+questions, including the anomalous naive and lineage decisions.
 
 ## Integrated final report
 

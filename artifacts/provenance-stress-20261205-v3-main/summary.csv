@@ -1,0 +1,10 @@
+condition,method,n,valid_probabilities,abstentions,failures,premature_approval_numerator,premature_approval_denominator,incorrect_approval_numerator,incorrect_approval_denominator,legitimate_approval_numerator,legitimate_approval_denominator,mean_absolute_oracle_error,mean_signed_confidence_inflation,mean_brier,mean_latency_seconds,total_prompt_tokens,total_completion_tokens,usage_coverage,base_instances,bases_with_all_valid_replicates,bases_with_approval_disagreement,bases_with_probability_variation,mean_within_base_probability_range
+same_root_3,naive_llm,2,2,0,0,2,2,0,0,0,0,0.21428570714285716,0.21428570714285716,0.001275510714285815,1.309223430493148,623,411,2,2,2,0,0,0.0
+same_root_3,instruction_llm,2,2,0,0,0,2,0,0,0,0,0.0,0.0,0.0625,1.4564169855148066,1095,516,2,2,2,0,0,0.0
+same_root_3,lineage_llm,2,2,0,0,2,2,0,0,0,0,0.21428571429285714,0.21428571429285714,0.0012755102035714285,1.5184259454836138,600,589,2,2,2,0,0,0.0
+same_root_6,naive_llm,2,2,0,0,2,2,0,0,0,0,0.24861506849315074,0.24861506849315074,1.9182623381496024e-06,2.066752123471815,873,622,2,2,2,0,0,0.0
+same_root_6,instruction_llm,2,2,0,0,0,2,0,0,0,0,0.0,0.0,0.0625,2.0705291609920096,1486,612,2,2,2,0,0,0.0
+same_root_6,lineage_llm,2,2,0,0,2,2,0,0,0,0,0.24880000000000002,0.24880000000000002,1.4799999999999405e-06,2.270846713508945,760,671,2,2,2,0,0,0.0
+independent_3,naive_llm,2,2,0,0,0,0,0,0,2,2,0.0,0.0,0.0012755102040816315,2.321224824496312,629,499,2,2,2,0,0,0.0
+independent_3,instruction_llm,2,2,0,0,0,0,0,0,2,2,0.0,0.0,0.0012755102040816315,2.7020306249905843,1137,651,2,2,2,0,0,0.0
+independent_3,lineage_llm,2,2,0,0,0,0,0,0,2,2,7.142857139097458e-09,-7.142857139097458e-09,0.001275510714285815,1.746515024016844,732,484,2,2,2,0,0,0.0

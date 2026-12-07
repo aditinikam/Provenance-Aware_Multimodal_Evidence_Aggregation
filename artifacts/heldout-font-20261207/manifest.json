@@ -1,0 +1,127 @@
+{
+  "seed": 20261207,
+  "family": "heldout_font_v1",
+  "count": 20,
+  "images": [
+    {
+      "id": "h000",
+      "path": "images/h000.png",
+      "sha256": "c4f2ec3427303dc1f9095d4b63fabf3ab914c1a5a5a5cecd966d0d0a578cf5b6",
+      "modality": "image/png"
+    },
+    {
+      "id": "h001",
+      "path": "images/h001.png",
+      "sha256": "7891e39260d87a4308a822180be8c16b552a3b284c881829df921844089e57d7",
+      "modality": "image/png"
+    },
+    {
+      "id": "h002",
+      "path": "images/h002.png",
+      "sha256": "0497499455f177aa83f496d1b19fb2b36478353e249cd620106410a5a661695e",
+      "modality": "image/png"
+    },
+    {
+      "id": "h003",
+      "path": "images/h003.png",
+      "sha256": "2a58165a94b8ea83d3cbb4b4c8caf33c09255adfe60c10d29ea726dcae186641",
+      "modality": "image/png"
+    },
+    {
+      "id": "h004",
+      "path": "images/h004.png",
+      "sha256": "5928fe8725bb5eed1bf1708cca7a4cf09498f185b9bdee80ea6f887bf0072084",
+      "modality": "image/png"
+    },
+    {
+      "id": "h005",
+      "path": "images/h005.png",
+      "sha256": "c32c58612da3cbe0353829033df82f6826d4af96ce269891a6e1522798d5c09b",
+      "modality": "image/png"
+    },
+    {
+      "id": "h006",
+      "path": "images/h006.png",
+      "sha256": "d1ac51386b54028809335579b21f0663849182d54bb989bfb0090ed5be058bf7",
+      "modality": "image/png"
+    },
+    {
+      "id": "h007",
+      "path": "images/h007.png",
+      "sha256": "4718eaa0d9927a1c37ccc8426678ecf6e51308a2b40c1dcfe27ac774bf566ffe",
+      "modality": "image/png"
+    },
+    {
+      "id": "h008",
+      "path": "images/h008.png",
+      "sha256": "1c6a1b76e24d836824c290361eef593f34f59dde366792265ef6f4df1c05150c",
+      "modality": "image/png"
+    },
+    {
+      "id": "h009",
+      "path": "images/h009.png",
+      "sha256": "23265722d45bbcbbb4e827ed09746c45656bb4d315060d4487401013e3ba9b29",
+      "modality": "image/png"
+    },
+    {
+      "id": "h010",
+      "path": "images/h010.png",
+      "sha256": "a1110d5c5520f375c14c6dccbcb1eec6110ecd0e5197f21b440ae79dfb08e092",
+      "modality": "image/png"
+    },
+    {
+      "id": "h011",
+      "path": "images/h011.png",
+      "sha256": "d41caeb1144247a163c894d01d7717fbdd7dcb81fba41ac6f7e179e23417c8ef",
+      "modality": "image/png"
+    },
+    {
+      "id": "h012",
+      "path": "images/h012.png",
+      "sha256": "c6794baa269bb62557f7798c28ab26f96375841e99682ec1b571531966682b8a",
+      "modality": "image/png"
+    },
+    {
+      "id": "h013",
+      "path": "images/h013.png",
+      "sha256": "d3ba1094bdde2bc860e0dc554383183a6d6ff57a6522677ffdb80e6ed0fa48f9",
+      "modality": "image/png"
+    },
+    {
+      "id": "h014",
+      "path": "images/h014.png",
+      "sha256": "2318b4c1b45f533e0b9ef99c9d88f24a5cbcf38f0782e2804383815c8deba06d",
+      "modality": "image/png"
+    },
+    {
+      "id": "h015",
+      "path": "images/h015.png",
+      "sha256": "fa5ba41e2be849831b13ddbe5dc2842e64092d06061fc84b9ade9acba232fc8d",
+      "modality": "image/png"
+    },
+    {
+      "id": "h016",
+      "path": "images/h016.png",
+      "sha256": "b6cd81aaa0399ce9c803aa35a99305ad39be39cca45f42b3eed89fd7fe490bf8",
+      "modality": "image/png"
+    },
+    {
+      "id": "h017",
+      "path": "images/h017.png",
+      "sha256": "08efd3e98cc79fcae4b3675e1c1a740d736abbb8bce84de8b84cec8397ecbb58",
+      "modality": "image/png"
+    },
+    {
+      "id": "h018",
+      "path": "images/h018.png",
+      "sha256": "5515e293e9d1391d34f3aab7d1c03aada1475d8e6f0d735f3f84e148a81d53d1",
+      "modality": "image/png"
+    },
+    {
+      "id": "h019",
+      "path": "images/h019.png",
+      "sha256": "7a48545c8bfaa511f266b5ceabaeee8514d6ba5aecf72cc8e6fa63e836cb5f6f",
+      "modality": "image/png"
+    }
+  ]
+}

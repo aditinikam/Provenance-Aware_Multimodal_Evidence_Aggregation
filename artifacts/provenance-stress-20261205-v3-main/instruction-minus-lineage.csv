@@ -1,0 +1,25 @@
+condition,metric,direction,difference,paired_base_instances,paired_replicate_rows,ci_lower,ci_upper,undefined_bootstrap_replicates
+same_root_3,premature_approval,instruction minus lineage,-1.0,2,2,-1.0,-1.0,0
+same_root_3,incorrect_approval,instruction minus lineage,,0,0,,,1000
+same_root_3,legitimate_approval_retention,instruction minus lineage,,0,0,,,1000
+same_root_3,absolute_oracle_error,instruction minus lineage,-0.21428571429285714,2,2,-0.21428571429999999,-0.2142857142857143,0
+same_root_3,confidence_inflation,instruction minus lineage,-0.21428571429285714,2,2,-0.21428571429999999,-0.2142857142857143,0
+same_root_3,brier,instruction minus lineage,0.06122448979642857,2,2,0.061224489795918366,0.06122448979693877,0
+same_root_3,failure,instruction minus lineage,0.0,2,2,0.0,0.0,0
+same_root_3,latency_seconds,instruction minus lineage,-0.062008959968807176,2,2,-0.12356386496685445,-0.0004540549707598984,0
+same_root_6,premature_approval,instruction minus lineage,-1.0,2,2,-1.0,-1.0,0
+same_root_6,incorrect_approval,instruction minus lineage,,0,0,,,1000
+same_root_6,legitimate_approval_retention,instruction minus lineage,,0,0,,,1000
+same_root_6,absolute_oracle_error,instruction minus lineage,-0.24880000000000002,2,2,-0.249,-0.24860000000000004,0
+same_root_6,confidence_inflation,instruction minus lineage,-0.24880000000000002,2,2,-0.249,-0.24860000000000004,0
+same_root_6,brier,instruction minus lineage,0.06249852,2,2,0.06249804,0.062499,0
+same_root_6,failure,instruction minus lineage,0.0,2,2,0.0,0.0,0
+same_root_6,latency_seconds,instruction minus lineage,-0.2003175525169354,2,2,-0.5392031199880876,0.13856801495421678,0
+independent_3,premature_approval,instruction minus lineage,,0,0,,,1000
+independent_3,incorrect_approval,instruction minus lineage,,0,0,,,1000
+independent_3,legitimate_approval_retention,instruction minus lineage,0.0,2,2,0.0,0.0,0
+independent_3,absolute_oracle_error,instruction minus lineage,-7.142857139097458e-09,2,2,-1.4285714278194916e-08,0.0,0
+independent_3,confidence_inflation,instruction minus lineage,7.142857139097458e-09,2,2,0.0,1.4285714278194916e-08,0
+independent_3,brier,instruction minus lineage,-5.102041834804602e-10,2,2,-1.0204083669609204e-09,0.0,0
+independent_3,failure,instruction minus lineage,0.0,2,2,0.0,0.0,0
+independent_3,latency_seconds,instruction minus lineage,0.9555156009737402,2,2,0.11831547098699957,1.7927157309604809,0

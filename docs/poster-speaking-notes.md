@@ -2,6 +2,7 @@
 
 Poster: `output/pdf/cs562-poster-34x44.pdf` (landscape ANSI E, 44 x 34 inches).
 Authors: Aditi Rajendra Nikam and Xiangyu Peng.
+For case-level reviewer answers, see `docs/poster-reviewer-qa.md`.
 
 ## Opening, about 90 seconds
 
@@ -75,10 +76,20 @@ keeping all conditions and methods together. The intervals describe variability
 among these synthetic fixtures with one cached response per call. They do not
 measure variation from rerunning the models or generalize to real photographs.
 
-**What would you test next?** New appearance templates, natural images, related
-views with an explicit dependence model, hidden or forged lineage, and multiple
-model samples. Those would test whether the instruction baseline still matches
-lineage outside this easy visible-root setting.
+**What follow-up have you run?** After freezing this poster, we checked 20
+new font-rendered glyphs and eight selected natural cat/dog photos, with three
+vision responses each; all responses matched the evaluator labels on these
+small, easy sets. We also ran an opaque-ancestry aggregation stress test on
+cached synthetic worker reports. Its instruction arm avoided premature
+one-root approvals, while its first lineage-facing format often counted
+derivative citation IDs as extra support. A separately labeled post-hoc
+one-citation-per-root interface avoided that error on 20 bases. These are
+exploratory follow-ups, not numbers pooled into the printed poster.
+
+**What remains?** A fresh, preregistered prompt-versus-format ablation would
+separate those two interface changes. Related views need an explicit dependence
+model, and forged or missing lineage needs an adversarial provenance test. A
+larger natural-image aggregation study and other model sizes remain untested.
 
 ## Before presenting
 
