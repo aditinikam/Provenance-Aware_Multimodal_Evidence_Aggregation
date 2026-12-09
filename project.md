@@ -1,6 +1,6 @@
 # Project memory
 
-Updated December 6, 2026 (America/Chicago). Branch: `run-follow-up-experiments`.
+Updated December 9, 2026 (America/Chicago). Branch: `extend-canonical-lineage-diagnostic`.
 
 ## Persistent instructions
 
@@ -15,18 +15,53 @@ Mock diagnostics are never empirical LLM findings.
 ## Current status
 
 The original 100-base real-model benchmark remains frozen. The poster and final
-report now include separately labeled exploratory follow-up findings. New
+report include separately labeled exploratory follow-up findings. New
 exploratory follow-ups on `run-follow-up-experiments` are complete: a 100-base
 opaque-ancestry aggregation main arm, a 20-base three-response repeat arm,
 20 held-out font images, eight attributed natural photos, a deterministic
-trusted-root comparator, and a post-hoc 20-base canonical-lineage interface
-diagnostic. The full findings and denominators are in
-`docs/follow-up-results.md`. The original benchmark audit and 49 tests pass.
-The branch contains uncommitted prior poster/report work plus new code,
-documentation, and raw artifacts; no push or merge was done. Next scientific
+trusted-root comparator, and a post-hoc canonical-lineage interface
+diagnostic now extended to all 100 bases with three responses per condition.
+The full findings and denominators are in `docs/follow-up-results.md`.
+The extended diagnostic has 900/900 valid responses, no one-root premature
+approvals in either 300-response condition, and one premature approval in
+237 ineligible independent-control responses. Next scientific
 step: preregister a prompt-versus-format ablation on fresh bases if the
 interface mechanism needs causal separation. The original benchmark numbers
 remain unchanged in the updated poster and report.
+
+## Canonical-lineage extension — December 9
+
+Created task branch `extend-canonical-lineage-diagnostic` from a clean
+`run-follow-up-experiments` checkout. Resumed the saved 20-base diagnostic on
+the authenticated lab VM to 100 bases x three conditions x three responses,
+with unchanged runner hash, prompt, model, configuration, seed, and source.
+Copied complete request/response cache and results to
+`artifacts/canonical-lineage-20261206-complete`. Full cache-only replay passed
+(900 rows, 900 valid, zero failures). Local analysis verified 100-base coverage,
+all condition/replicate rows, matching worker-call ancestry, one visible citation
+ID per root, and absence of evaluator fields in requests. Results: zero of 300
+premature approvals in each one-root condition; 63/63 eligible independent
+approvals retained; one of 237 ineligible independent responses prematurely
+approved (`b048`, replicate 1), while its other two responses did not. Updated
+analysis, documentation, and report; the poster's 20-base statement remains
+a true historical subset. Focused canonical-lineage tests and the full 49-test
+suite passed. Limitations: same inspected source bases, post-hoc prompt and
+format change together, 300 responses per condition cluster within 100 bases,
+and one independent-control probability error. Next: a fresh frozen 2 x 2
+prompt/format ablation if causal attribution is needed. No commit/push yet.
+
+## Final-report clarification — December 9
+
+Updated the abstract and added a compact post-hoc results table for the full
+100-base extension: 900 valid responses; zero of 300 premature approvals in
+each one-root condition; 63/63 eligible independent approvals retained; one
+of 237 ineligible independent responses prematurely approved. The report
+names the `b048` response error, explains that three responses per base are
+dependent, and retains the post-hoc prompt/format confound. The PDF builder
+now checks the table against saved `analysis.json`. Rebuilt the six-page PDF;
+confirmed the new table and error text by extraction and visually inspected
+pages 1, 5, and 6 for layout. No model calls were made. Next: author review
+before submission; do not treat this extension as a held-out causal ablation.
 
 ## Poster and report update — December 6
 

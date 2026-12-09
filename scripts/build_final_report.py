@@ -19,6 +19,7 @@ SUMMARY = ROOT / "artifacts/evaluation-100-real/summary.json"
 RESULTS = ROOT / "artifacts/evaluation-100-real/results.jsonl"
 WORKERS = ROOT / "artifacts/evaluation-100-real/worker_reports.jsonl"
 PAIRED = ROOT / "artifacts/evaluation-100-real/paired_differences.json"
+CANONICAL = ROOT / "artifacts/canonical-lineage-20261206-complete/analysis.json"
 OUTPUT = ROOT / "output/pdf/cs562-final-report.pdf"
 NAVY = colors.HexColor("#15333e")
 TEAL = colors.HexColor("#087e82")
@@ -115,6 +116,18 @@ def validate_source(text, summary):
                               ("independent_raster", "absolute_confidence_error"),
                               ("cropped_replay", "aggregator_latency_seconds")):
         assert f"{key[condition, metric]['difference']:+.4f}" in text
+    diagnostic = json.loads(CANONICAL.read_text())["summary"]
+    by_diagnostic = {r["condition"]: r for r in diagnostic}
+    for label, key in (("Three reports, one root", "same_root_3"),
+                       ("Six reports, one root", "same_root_6"),
+                       ("Three independent roots", "independent_3")):
+        row = by_diagnostic[key]
+        eligible = (f"{row['legitimate_approval_numerator']}/{row['legitimate_approval_denominator']}"
+                    if row["legitimate_approval_denominator"] else "Not applicable")
+        expected = (f"| {label} | {row['attempted']} | {row['valid_probabilities']} | "
+                    f"{row['premature_approval_numerator']}/{row['premature_approval_denominator']} | {eligible} |")
+        assert expected in text, label
+    assert sum(r["failures"] + r["abstentions"] for r in diagnostic) == 0
 
 
 def styles():

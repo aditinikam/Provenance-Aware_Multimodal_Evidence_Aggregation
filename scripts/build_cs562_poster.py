@@ -62,6 +62,7 @@ def main():
     summary = json.loads(DATA.read_text())
     stress = json.loads(STRESS.read_text())
     canonical = json.loads(CANONICAL.read_text())
+    canonical_rows = json.loads((CANONICAL.parent / "results.json").read_text()).values()
     stress_by = {(r["condition"], r["method"]): r for r in stress["summary"]}
     canonical_by = {r["condition"]: r for r in canonical["summary"]}
     assert all(stress_by[k, "instruction_llm"]["premature_approval_numerator"] == 0 and
@@ -69,8 +70,9 @@ def main():
                stress_by[k, "lineage_llm"]["premature_approval_denominator"] == 100
                for k in ("same_root_3", "same_root_6"))
     assert all(canonical_by[k]["premature_approval_numerator"] == 0 and
-               canonical_by[k]["premature_approval_denominator"] == 60
+               canonical_by[k]["premature_approval_denominator"] == 300
                for k in ("same_root_3", "same_root_6"))
+    assert all(not r["premature_approval"] for r in canonical_rows if int(r["base_id"][1:]) < 20)
     by = {(r["condition"], r["method"]): r for r in summary}
     conditions = ["exact_replay", "resized_jpeg", "cropped_replay", "cross_modal"]
     assert len(summary) == 18

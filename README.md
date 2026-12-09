@@ -237,6 +237,12 @@ Measured follow-up checks are recorded in `docs/follow-up-results.md`.
 The post-hoc interface repair is documented separately in
 `docs/canonical-lineage-diagnostic.md`; natural-photo credits are in
 `docs/natural-photo-attribution.md`.
+The repair diagnostic was later extended, unchanged, to all 100 source bases
+with three responses per condition: 900 valid responses, no premature
+approvals in either one-root condition, and one ineligible independent-control
+approval among 237 responses. This remains exploratory and does not separate
+the prompt change from the format change. The poster's 20-base statement is
+a correct earlier subset; full counts are in `docs/follow-up-results.md`.
 The poster now presents the frozen benchmark and a separately labeled exploratory
 follow-up panel. The final report has a separate follow-up section; neither
 document pools follow-up attempts into the original 1,800 decisions.

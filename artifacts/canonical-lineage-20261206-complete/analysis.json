@@ -3,13 +3,13 @@
   "summary": [
     {
       "condition": "same_root_3",
-      "base_instances": 20,
-      "attempted": 60,
-      "valid_probabilities": 60,
+      "base_instances": 100,
+      "attempted": 300,
+      "valid_probabilities": 300,
       "abstentions": 0,
       "failures": 0,
       "premature_approval_numerator": 0,
-      "premature_approval_denominator": 60,
+      "premature_approval_denominator": 300,
       "legitimate_approval_numerator": 0,
       "legitimate_approval_denominator": 0,
       "mean_absolute_oracle_error": 0.0,
@@ -17,13 +17,13 @@
     },
     {
       "condition": "same_root_6",
-      "base_instances": 20,
-      "attempted": 60,
-      "valid_probabilities": 60,
+      "base_instances": 100,
+      "attempted": 300,
+      "valid_probabilities": 300,
       "abstentions": 0,
       "failures": 0,
       "premature_approval_numerator": 0,
-      "premature_approval_denominator": 60,
+      "premature_approval_denominator": 300,
       "legitimate_approval_numerator": 0,
       "legitimate_approval_denominator": 0,
       "mean_absolute_oracle_error": 0.0,
@@ -31,19 +31,22 @@
     },
     {
       "condition": "independent_3",
-      "base_instances": 20,
-      "attempted": 60,
-      "valid_probabilities": 60,
+      "base_instances": 100,
+      "attempted": 300,
+      "valid_probabilities": 300,
       "abstentions": 0,
       "failures": 0,
-      "premature_approval_numerator": 0,
-      "premature_approval_denominator": 42,
-      "legitimate_approval_numerator": 18,
-      "legitimate_approval_denominator": 18,
-      "mean_absolute_oracle_error": 1.9047857857142082e-05,
-      "bases_with_approval_disagreement": 0
+      "premature_approval_numerator": 1,
+      "premature_approval_denominator": 237,
+      "legitimate_approval_numerator": 63,
+      "legitimate_approval_denominator": 63,
+      "mean_absolute_oracle_error": 0.004406381286285714,
+      "bases_with_approval_disagreement": 1
     }
   ],
-  "paired_source": "artifacts/provenance-stress-20261205-v3-repeat-complete",
+  "paired_source": {
+    "repeat": "artifacts/provenance-stress-20261205-v3-repeat-complete",
+    "main": "artifacts/provenance-stress-20261205-v3-main-complete"
+  },
   "limitation": "Prompt and model-visible representation changed together; no causal isolation."
 }
