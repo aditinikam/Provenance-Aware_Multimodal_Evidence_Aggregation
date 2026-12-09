@@ -1,6 +1,11 @@
 # Provenance-Aware Multimodal Evidence Aggregation
 
-UIUC CS 562 offline pilot. **All worker outputs and aggregation behaviors are deterministic software fixtures, not measured LLM behavior.** The intended future contribution is an empirical multimodal extension; provenance tracking and source counting are prior ideas.
+UIUC CS 562 project with a preserved offline software pilot and a completed
+100-instance real-model evaluation on synthetic images. The default offline path
+uses deterministic fixtures and makes no LLM effectiveness claim; the opt-in
+Jetstream results are identified separately below. The measured finding is that
+naive replay pooling inflated approvals, while explicit dependence guidance and
+trusted lineage matched on replay decisions in this controlled setting.
 
 ## Run
 
@@ -217,3 +222,42 @@ The observed result supports duplicate-sensitivity under naive pooling and shows
 no added replay-decision benefit from lineage over explicit dependence guidance
 on these trusted-root, repeated-template synthetic cards. It does not establish
 natural-image or adversarial robustness.
+
+## CS 562 poster
+
+The proposed follow-up tests for harder provenance, held-out visual templates,
+response variation, smaller aggregators, and a deterministic systems comparator
+are specified in `docs/follow-up-experiment-design.md`. They are separate from
+the frozen poster results. The deterministic comparator can be run offline on
+the saved real worker reports with
+`.venv/bin/python scripts/deterministic_baseline.py --source artifacts/evaluation-100-real --output artifacts/evaluation-100-deterministic`.
+The separate live follow-up protocols and their limitations are in
+`docs/provenance-stress-run.md` and `docs/vision-generalization-run.md`.
+Measured follow-up checks are recorded in `docs/follow-up-results.md`.
+The post-hoc interface repair is documented separately in
+`docs/canonical-lineage-diagnostic.md`; natural-photo credits are in
+`docs/natural-photo-attribution.md`.
+The poster now presents the frozen benchmark and a separately labeled exploratory
+follow-up panel. The final report has a separate follow-up section; neither
+document pools follow-up attempts into the original 1,800 decisions.
+
+The one-page, 44 x 34 inch landscape poster is
+`output/pdf/cs562-poster-34x44.pdf`. Rebuild it from saved benchmark summaries
+with `.venv/bin/python scripts/build_cs562_poster.py`. Presenter opening,
+short version, likely questions, and printing notes are in
+`docs/poster-speaking-notes.md`. The poster uses actual saved sensor-card images,
+labels the synthetic fixture and real model responses separately, and retains
+the five lineage citation failures and bounded no-added-benefit finding.
+`docs/poster-reviewer-qa.md` gives saved-case answers to likely methodological
+questions, including the anomalous naive and lineage decisions.
+
+## Integrated final report
+
+`docs/final-report.md` is the completed-project narrative; its rendered PDF is
+`output/pdf/cs562-final-report.pdf`. Rebuild it without model calls using
+`.venv/bin/python scripts/build_final_report.py`. The builder checks the
+printed result table, failure cases, and selected paired contrasts against the
+saved 100-instance artifacts before writing the PDF. The original proposal and
+measured addendum remain preserved separately. `docs/final-report-readiness.md`
+records what is complete, which planned experiments were not run, and the
+author/submission checks still needed.

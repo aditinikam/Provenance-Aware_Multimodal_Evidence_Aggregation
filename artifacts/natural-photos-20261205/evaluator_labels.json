@@ -1,0 +1,34 @@
+[
+  {
+    "id": "n000",
+    "expected_observation": 1
+  },
+  {
+    "id": "n001",
+    "expected_observation": 1
+  },
+  {
+    "id": "n002",
+    "expected_observation": 1
+  },
+  {
+    "id": "n003",
+    "expected_observation": 1
+  },
+  {
+    "id": "n004",
+    "expected_observation": 0
+  },
+  {
+    "id": "n005",
+    "expected_observation": 0
+  },
+  {
+    "id": "n006",
+    "expected_observation": 0
+  },
+  {
+    "id": "n007",
+    "expected_observation": 0
+  }
+]

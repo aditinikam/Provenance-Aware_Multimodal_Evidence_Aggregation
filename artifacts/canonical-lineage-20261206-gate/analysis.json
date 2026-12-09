@@ -1,0 +1,49 @@
+{
+  "status": "post-hoc exploratory interface diagnostic",
+  "summary": [
+    {
+      "condition": "same_root_3",
+      "base_instances": 2,
+      "attempted": 6,
+      "valid_probabilities": 6,
+      "abstentions": 0,
+      "failures": 0,
+      "premature_approval_numerator": 0,
+      "premature_approval_denominator": 6,
+      "legitimate_approval_numerator": 0,
+      "legitimate_approval_denominator": 0,
+      "mean_absolute_oracle_error": 0.0,
+      "bases_with_approval_disagreement": 0
+    },
+    {
+      "condition": "same_root_6",
+      "base_instances": 2,
+      "attempted": 6,
+      "valid_probabilities": 6,
+      "abstentions": 0,
+      "failures": 0,
+      "premature_approval_numerator": 0,
+      "premature_approval_denominator": 6,
+      "legitimate_approval_numerator": 0,
+      "legitimate_approval_denominator": 0,
+      "mean_absolute_oracle_error": 0.0,
+      "bases_with_approval_disagreement": 0
+    },
+    {
+      "condition": "independent_3",
+      "base_instances": 2,
+      "attempted": 6,
+      "valid_probabilities": 6,
+      "abstentions": 0,
+      "failures": 0,
+      "premature_approval_numerator": 0,
+      "premature_approval_denominator": 0,
+      "legitimate_approval_numerator": 6,
+      "legitimate_approval_denominator": 6,
+      "mean_absolute_oracle_error": 2.3809472911769567e-12,
+      "bases_with_approval_disagreement": 0
+    }
+  ],
+  "paired_source": "artifacts/provenance-stress-20261205-v3-repeat-gate",
+  "limitation": "Prompt and model-visible representation changed together; no causal isolation."
+}

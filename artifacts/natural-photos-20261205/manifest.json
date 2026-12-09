@@ -1,0 +1,102 @@
+{
+  "family": "commons_cat_dog_photos_v1",
+  "observation_rule": "1=cat, 0=dog; abstain if neither or ambiguous",
+  "images": [
+    {
+      "id": "n000",
+      "path": "images/n000.jpg",
+      "sha256": "2a2f298f59c6147c95cfe5d1fa2c7a80d9ecb0064ef85aaddecbfbf5aa7f05c0",
+      "modality": "image/jpeg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Cat_picture.jpg",
+      "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/Cat_picture.jpg/960px-Cat_picture.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "creator": "Suman.m ofc",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "modified": false
+    },
+    {
+      "id": "n001",
+      "path": "images/n001.jpg",
+      "sha256": "247661b166370fe12909101772ee464e1ca682a03ce725f6c9792d5e24c5bae8",
+      "modality": "image/jpeg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Cat_photo.jpg",
+      "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/Cat_photo.jpg/960px-Cat_photo.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "creator": "Anandha abirami Govindan",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "modified": false
+    },
+    {
+      "id": "n002",
+      "path": "images/n002.jpg",
+      "sha256": "460cf560b356585823b7e983904081dadd5acdc19b3a3f9963574869a805c72b",
+      "modality": "image/jpeg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Cat_Picture.jpg",
+      "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/Cat_Picture.jpg/960px-Cat_Picture.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "creator": "CatherineGCC",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "modified": false
+    },
+    {
+      "id": "n003",
+      "path": "images/n003.jpg",
+      "sha256": "dca7be639fbdb1faf6f875eba66b263257c41869b2389a1e74fc12912bd87365",
+      "modality": "image/jpeg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Image_of_Cat.jpg",
+      "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/Image_of_Cat.jpg/960px-Image_of_Cat.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "creator": "AvatheEditor1",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0",
+      "modified": false
+    },
+    {
+      "id": "n004",
+      "path": "images/n004.jpg",
+      "sha256": "38859576fdb690f208232e5931823615555f2cceab1f192850457813c0a9e315",
+      "modality": "image/jpeg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:DOG.jpg",
+      "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/DOG.jpg/960px-DOG.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "creator": "Arun17061995",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "modified": false
+    },
+    {
+      "id": "n005",
+      "path": "images/n005.jpg",
+      "sha256": "9469f5a681bbe48e3e081e96eb3f493c0df72baabb6a4f125557c59b0736718b",
+      "modality": "image/jpeg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Domestic_dog.jpg",
+      "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/Domestic_dog.jpg/960px-Domestic_dog.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "creator": "Sushma Sharma",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "modified": false
+    },
+    {
+      "id": "n006",
+      "path": "images/n006.jpg",
+      "sha256": "614e698d81ecf71b3443602af61c130b654ec7b06d52400e215161bf0c496fab",
+      "modality": "image/jpeg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Home_dog.jpg",
+      "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/Home_dog.jpg/960px-Home_dog.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "creator": "Treysam",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "modified": false
+    },
+    {
+      "id": "n007",
+      "path": "images/n007.jpg",
+      "sha256": "7a16f34726b4a8ebc6322e50d24359267f37521c3b937b8bf511b6f5840505ad",
+      "modality": "image/jpeg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Dog_2018.jpg",
+      "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/Dog_2018.jpg/960px-Dog_2018.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "creator": "BRPever",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "modified": false
+    }
+  ]
+}
