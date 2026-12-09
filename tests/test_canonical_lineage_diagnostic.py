@@ -4,6 +4,7 @@ import tempfile
 from pathlib import Path
 
 from scripts.run_canonical_lineage_diagnostic import prepare, run
+from scripts.analyze_canonical_lineage import analyze
 from scripts.run_provenance_stress import load, selected
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -40,6 +41,12 @@ class CanonicalLineageTests(unittest.TestCase):
             first = run(ROOT / "artifacts/evaluation-100-real", config, tmp, 2, 1, transport=fake)
             self.assertEqual(len(first), 6)
             self.assertEqual(first, run(ROOT / "artifacts/evaluation-100-real", config, tmp, 2, 1, replay_only=True))
+            analysis = analyze(tmp, ROOT / "artifacts/provenance-stress-20261205-v3-repeat-complete",
+                               ROOT / "artifacts/provenance-stress-20261205-v3-main-complete", expected_bases=2)
+            self.assertTrue(all(row["base_instances"] == 2 for row in analysis["summary"]))
+            with self.assertRaisesRegex(ValueError, "wrong number"):
+                analyze(tmp, ROOT / "artifacts/provenance-stress-20261205-v3-repeat-complete",
+                        ROOT / "artifacts/provenance-stress-20261205-v3-main-complete", expected_bases=100)
         self.assertEqual(len(calls), 6)
         self.assertTrue(all("oracle_posterior" not in json.dumps(call) and "fixture_reading" not in json.dumps(call)
                             for call in calls))

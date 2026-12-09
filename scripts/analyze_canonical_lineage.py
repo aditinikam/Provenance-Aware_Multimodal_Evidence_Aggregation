@@ -7,13 +7,21 @@ from pathlib import Path
 CONDITIONS = ("same_root_3", "same_root_6", "independent_3")
 
 
-def analyze(output, repeat_output):
+def analyze(output, repeat_output, main_output=None, expected_bases=None):
     output, repeat_output = Path(output), Path(repeat_output)
     rows = list(json.loads((output / "results.json").read_text()).values())
     repeat = list(json.loads((repeat_output / "results.json").read_text()).values())
     paired = {(r["base_id"], r["condition"], r["replicate"]): r
               for r in repeat if r["method"] == "lineage_llm"}
+    if main_output is not None:
+        main = list(json.loads((Path(main_output) / "results.json").read_text()).values())
+        for row in main:
+            if row["method"] == "lineage_llm":
+                for replicate in range(max(r["replicate"] for r in rows) + 1):
+                    paired.setdefault((row["base_id"], row["condition"], replicate), row)
     bases = sorted({r["base_id"] for r in rows})
+    if expected_bases is not None and len(bases) != expected_bases:
+        raise ValueError("wrong number of base instances")
     replicates = sorted({r["replicate"] for r in rows})
     expected = {(base, condition, replicate) for base in bases
                 for condition in CONDITIONS for replicate in replicates}
@@ -57,7 +65,7 @@ def analyze(output, repeat_output):
             "mean_absolute_oracle_error": sum(r["absolute_oracle_error"] for r in valid)/len(valid) if valid else None,
             "bases_with_approval_disagreement": sum(len({r["approved"] for r in block}) > 1 for block in by_base.values())})
     result = {"status": "post-hoc exploratory interface diagnostic", "summary": summary,
-              "paired_source": str(repeat_output),
+              "paired_source": {"repeat": str(repeat_output), "main": str(main_output) if main_output else None},
               "limitation": "Prompt and model-visible representation changed together; no causal isolation."}
     (output / "analysis.json").write_text(json.dumps(result, indent=2) + "\n")
     return result
@@ -67,5 +75,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("output")
     parser.add_argument("repeat_output")
+    parser.add_argument("--main-output")
+    parser.add_argument("--expected-bases", type=int)
     args = parser.parse_args()
-    print(json.dumps(analyze(args.output, args.repeat_output)["summary"], indent=2))
+    print(json.dumps(analyze(args.output, args.repeat_output, args.main_output, args.expected_bases)["summary"], indent=2))

@@ -36,13 +36,18 @@ def audit():
     assert all(main["independent_3", method]["legitimate_approval_numerator"] == 21 for method in methods)
     assert all(repeat["independent_3", method]["legitimate_approval_numerator"] == 18 for method in methods)
     canonical = json.loads((ROOT / "canonical-lineage-20261206-complete/analysis.json").read_text())["summary"]
-    assert len(canonical) == 3 and all(r["attempted"] == 60 and r["valid_probabilities"] == 60 for r in canonical)
-    assert all(r["premature_approval_numerator"] == 0 for r in canonical)
-    assert next(r for r in canonical if r["condition"] == "independent_3")["legitimate_approval_numerator"] == 18
+    assert len(canonical) == 3 and all(r["attempted"] == 300 and r["valid_probabilities"] == 300 for r in canonical)
+    assert all(r["premature_approval_numerator"] == 0 for r in canonical if r["condition"] != "independent_3")
+    independent = next(r for r in canonical if r["condition"] == "independent_3")
+    assert independent["premature_approval_numerator"] == 1
+    assert independent["premature_approval_denominator"] == 237
+    assert independent["legitimate_approval_numerator"] == independent["legitimate_approval_denominator"] == 63
+    canonical_rows = json.loads((ROOT / "canonical-lineage-20261206-complete/results.json").read_text()).values()
+    assert all(not r["premature_approval"] for r in canonical_rows if int(r["base_id"][1:]) < 20)
     for directory, expected in (("heldout-vision-20261207", 60), ("natural-vision-20261205", 24)):
         summary = json.loads((ROOT / directory / "summary.json").read_text())
         assert summary["attempted"] == summary["valid"] == summary["correct"] == expected
-    return {"main_rows": 900, "repeat_rows": 540, "canonical_rows": 180,
+    return {"main_rows": 900, "repeat_rows": 540, "canonical_rows": 900,
             "vision_responses": 84, "main_failures": 2, "repeat_abstentions": 1}
 
 

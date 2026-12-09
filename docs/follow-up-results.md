@@ -132,5 +132,22 @@ and citation representation after the version 3 results were seen, so it is
 trusted-root baseline remains the simpler exact solution when the likelihood
 model and ancestry are known.
 
+### December 9 extension to all 100 bases
+
+The same prompt, model, input format, seed, and three-response setting were
+resumed on all 100 original bases. All 900 attempts completed and replayed
+from cache: 900 valid probabilities, no abstentions, no failures. In each
+one-root condition, there were **0/300 premature approvals** (100 bases x
+three responses). In the three-independent-root control, **63/63 eligible
+approvals** were retained, but **1/237 ineligible responses** prematurely
+approved. The error was `b048`, replicate 1: it returned 27/28 for three zero
+observations whose acquisition oracle was 1/28; the other two responses on
+that case returned approximately 1/28. These are response counts clustered
+within 100 bases. The earlier 20-base table above remains a correct subset,
+not the full diagnostic result. The extension reuses already inspected bases
+and remains post-hoc; it does not isolate prompt wording from citation format
+or establish general reliability. Saved output:
+`artifacts/canonical-lineage-20261206-complete`.
+
 No smaller aggregator was tested: the user chose to use only the verified
 GPT-OSS 120B lab endpoint.
