@@ -267,3 +267,20 @@ saved 100-instance artifacts before writing the PDF. The original proposal and
 measured addendum remain preserved separately. `docs/final-report-readiness.md`
 records what is complete, which planned experiments were not run, and the
 author/submission checks still needed.
+
+An editable LaTeX version is `docs/final-report.tex`, generated from the same
+Markdown source. Regenerate and compile it with:
+
+```sh
+.venv/bin/python scripts/build_final_report_tex.py
+tectonic -C --outdir output/pdf docs/final-report.tex
+```
+
+This writes `output/pdf/final-report.pdf`. The LaTeX version uses a native
+table-and-bar figure in place of the ReportLab chart. Tectonic needs a TeX
+bundle installed or cached; the `-C` command makes no network requests. The
+source also compiles with Overleaf's default pdfLaTeX setting. The current
+LaTeX source follows the final-report format: 12-point Times-style type,
+single spacing, 1-inch margins, six body pages before references, and a visible repository
+link in the Introduction. Rebuild an exported PDF after changing the
+source; the editor preview compiles automatically.

@@ -1,6 +1,6 @@
 # Project memory
 
-Updated December 9, 2026 (America/Chicago). Branch: `extend-canonical-lineage-diagnostic`.
+Updated December 9, 2026 (America/Chicago). Branch: `add-latex-final-report`.
 
 ## Persistent instructions
 
@@ -62,6 +62,78 @@ now checks the table against saved `analysis.json`. Rebuilt the six-page PDF;
 confirmed the new table and error text by extraction and visually inspected
 pages 1, 5, and 6 for layout. No model calls were made. Next: author review
 before submission; do not treat this extension as a held-out causal ablation.
+
+## LaTeX report — December 9
+
+Created task branch `add-latex-final-report`, preserving the uncommitted
+diagnostic extension. Added `scripts/build_final_report_tex.py` to generate
+`docs/final-report.tex` from the current Markdown report, including the
+frozen results, post-hoc 100-base table, limitations, references, and an
+editable native bar/table figure. Compiled with Tectonic to
+`output/pdf/final-report.pdf`. The first compile downloaded standard TeX
+bundle/font files; the final `tectonic -C` compile succeeded offline without
+warnings. Extracted and checked key counts (1,795 valid original outputs,
+900 diagnostic responses, 1/237 control error, 63/63 retention, `b048`).
+Rendered all seven pages and visually inspected the page contact sheet;
+no clipping or overlapping content observed. This is an alternate PDF, not
+byte-identical to the ReportLab PDF. Next: authors review the LaTeX source
+and choose which PDF to submit. No model calls, commit, or push.
+
+## Overleaf compatibility — December 9
+
+The user showed Overleaf's default pdfLaTeX compile failing because the
+generated source loaded `fontspec`, which requires XeLaTeX/LuaLaTeX. Replaced
+that dependency with `fontenc` and `inputenc` in the open
+`docs/final-report.tex` and its generator. The built-in LaTeX editor compiler
+reported success on the saved file. No content or result numbers changed.
+Next: if using a separate Overleaf copy, replace its preamble or upload the
+updated source; regenerate from Markdown with the updated script as needed.
+
+## Final-report rubric formatting — December 9
+
+Reworked `docs/final-report.md`, its generator, and the open
+`docs/final-report.tex` for the supplied final-report requirements. The LaTeX
+source uses 12-point type, default single spacing, and 1-inch margins;
+sections now follow Abstract, Introduction, Related Work, Methodology,
+Results & Analysis, Discussion, Conclusion & Future Work, and References.
+Added the team repository URL in the conclusion. Condensed repetition while
+retaining method details, failures, denominators, the 100-base post-hoc result,
+and its confound. Verified the existing saved-result report checks pass.
+The built-in editor compiler succeeded. A temporary page-counter assertion
+confirmed references start on page 7, meaning six body pages; the assertion
+was removed and the final source compiled again successfully. The editor's
+PDF preview is current; `output/pdf/final-report.pdf` is an older export and
+must be rebuilt before submission. Next: author proofread and verify the
+exported PDF in Overleaf, whose pdfLaTeX pagination may differ slightly.
+
+## Prior-style typography and full-page use — December 9
+
+Used the user-pasted prior report only as a style reference, preserving the
+current empirical findings. Updated the LaTeX generator and open `.tex` file
+to `mathptmx` Times-style text, 12-point font, 1-inch margins, a compact
+centered title, 2-point paragraph spacing, no indent, and the prior compact
+heading spacing. Added substantive explanation of trusted provenance,
+paired controls, replay-rate interpretation, the post-hoc confound, and
+deployment implications to use the full six-page body. The built-in editor
+compiler succeeded. A temporary page-number assertion after `\clearpage`
+confirmed references start on page 7; the assertion was removed and final
+source compiled again. Saved-result validation passed; no model calls.
+The existing exported PDF is still from an earlier layout and must be
+re-exported from the open editor or Overleaf before submission.
+
+## Related work and table review — December 9
+
+Expanded Related Work from one paragraph to three, adding the W3C PROV-DM
+recommendation and C2PA technical specification as context. The report
+distinguishes derivation/authenticity records from statistical independence and
+does not claim the prototype implements C2PA signing. Moved the team GitHub
+link into the Introduction. Replaced the three-column conditions `longtable`
+with a single `tabularx` table to prevent a repeated-header extraction/layout
+artifact; the source maps Independent raster to Three acquisition roots.
+The built-in editor compiler succeeded. A temporary page assertion confirmed
+references still start on page 7 (six body pages), then was removed before
+final successful compilation. Next: author review of the editor preview and
+Overleaf export. No model calls or experiment changes.
 
 ## Poster and report update — December 6
 
